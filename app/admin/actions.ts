@@ -156,6 +156,73 @@ export async function resendInvite(form: FormData) {
   redirect(`/admin/applications/${id}?notice=${result.ok ? "resent" : "resend-failed"}`);
 }
 
+/**
+ * Edit an application's details. For an approved application with no account
+ * yet, the Wellthyfy mail id can change too, and the invitation can be
+ * (re)sent to the contact email in the same step.
+ */
+export async function updateFacultyApplication(form: FormData) {
+  const { supabase } = await requireAdmin();
+  const id = field(form, "id", 60);
+  const assigned = field(form, "assigned_email", 200).toLowerCase();
+  const back = (notice: string) => `/admin/applications/${id}?notice=${notice}`;
+
+  if (assigned && !isFacultyEmail(assigned)) redirect(back("edit-domain"));
+
+  const { data: before } = await supabase
+    .from("faculty_applications")
+    .select("assigned_email")
+    .eq("id", id)
+    .maybeSingle();
+
+  const { data: token, error } = await supabase.rpc("admin_update_faculty_application", {
+    p_id: id,
+    p_full_name: field(form, "full_name", 120),
+    p_contact_email: field(form, "contact_email", 200),
+    p_phone: field(form, "phone", 30),
+    p_whatsapp: field(form, "whatsapp", 30),
+    p_address: field(form, "address", 500),
+    p_qualification: field(form, "qualification", 1000),
+    p_experience: field(form, "experience", 3000),
+    p_assigned_email: assigned,
+  });
+  if (error) {
+    console.warn("[admin] edit application failed:", error.message);
+    const m = error.message;
+    redirect(
+      back(
+        /already/i.test(m)
+          ? "edit-taken"
+          : /check constraint|violates/i.test(m)
+            ? "edit-invalid"
+            : "edit-failed",
+      ),
+    );
+  }
+  revalidatePath("/admin", "layout");
+
+  const mailChanged = Boolean(assigned) && assigned !== (before?.assigned_email ?? "").toLowerCase();
+  const wantsInvite = form.get("send_invite") === "on" || mailChanged;
+  if (typeof token !== "string" || !wantsInvite) redirect(back("edited"));
+
+  const { data } = await supabase.from("faculty_applications").select("*").eq("id", id).maybeSingle();
+  const app = data as FacultyApplication;
+  const origin = await siteOrigin();
+  const result = await sendMail({
+    to: app.contact_email,
+    replyTo: adminRecipients(),
+    ...applicationApprovedEmail({
+      fullName: app.full_name,
+      facultyEmail: app.assigned_email ?? assigned,
+      joinUrl: `${origin}/faculty/join?token=${token}`,
+      loginUrl: `${origin}/faculty`,
+      note: app.admin_note,
+    }),
+  });
+
+  redirect(back(result.ok ? (mailChanged ? "edited-new-link" : "edited-sent") : "edited-nomail"));
+}
+
 // ── Course review ────────────────────────────────────────────────────────────
 
 /** Loads what the decision emails need: the course and its faculty's contact. */

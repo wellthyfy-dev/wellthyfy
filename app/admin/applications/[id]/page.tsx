@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, ExternalLink, FileText, Info, MailWarning } from "lucide-react";
 import CopyField from "@/components/platform/CopyField";
 import ReviewPanel from "@/components/platform/ReviewPanel";
-import { resendInvite } from "@/app/admin/actions";
+import { resendInvite, updateFacultyApplication } from "@/app/admin/actions";
+import { fieldClass, labelClass } from "@/components/platform/AuthForm";
 import { cn } from "@/lib/accents";
 import {
   APPLICATION_STATUS_LABELS,
@@ -42,6 +43,26 @@ const NOTICES: Record<string, { tone: "ok" | "warn"; text: string }> = {
     tone: "warn",
     text: "The invitation email could not be sent. Try again, or copy the link.",
   },
+  edited: { tone: "ok", text: "Details saved." },
+  "edited-sent": { tone: "ok", text: "Details saved and the invitation email was sent." },
+  "edited-new-link": {
+    tone: "ok",
+    text: "Details saved. A new invitation link with the new mail id was emailed — the old link no longer works.",
+  },
+  "edited-nomail": {
+    tone: "warn",
+    text: "Details saved, but the invitation email could not be sent. Copy the invitation link and send it yourself.",
+  },
+  "edit-domain": { tone: "warn", text: "The faculty mail id must end in @wellthyfy.in. Nothing was saved." },
+  "edit-taken": {
+    tone: "warn",
+    text: "That mail id is already assigned to another applicant or already has an account. Nothing was saved.",
+  },
+  "edit-invalid": {
+    tone: "warn",
+    text: "Some details are invalid: check the email, phone (7+ digits), address (5+ characters) and experience (10+ characters if filled). Nothing was saved.",
+  },
+  "edit-failed": { tone: "warn", text: "Could not save the changes. Please try again." },
   "resend-unavailable": {
     tone: "warn",
     text: "There is no open invitation to resend (the account may already exist).",
@@ -187,6 +208,79 @@ export default async function ApplicationDetail({
 
       <div className="mt-8 grid gap-7 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="grid min-w-0 gap-7">
+          <details className="group rounded-3xl border border-navy-900/7 bg-white/90 p-6 shadow-soft backdrop-blur-sm sm:p-7">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-lg font-semibold">
+              Edit details
+              <span className="text-sm font-semibold text-navy-700 group-open:hidden">Open</span>
+              <span className="hidden text-sm font-semibold text-navy-700 group-open:inline">Close</span>
+            </summary>
+            <form action={updateFacultyApplication} className="mt-5 grid gap-4 sm:grid-cols-2">
+              <input type="hidden" name="id" value={a.id} />
+              <div>
+                <label htmlFor="full_name" className={labelClass}>Full name</label>
+                <input id="full_name" name="full_name" required minLength={2} maxLength={120} defaultValue={a.full_name} className={fieldClass} />
+              </div>
+              <div>
+                <label htmlFor="contact_email" className={labelClass}>Personal email (invitations go here)</label>
+                <input id="contact_email" name="contact_email" type="email" required maxLength={200} defaultValue={a.contact_email} className={fieldClass} />
+              </div>
+              <div>
+                <label htmlFor="phone" className={labelClass}>Phone</label>
+                <input id="phone" name="phone" required minLength={7} maxLength={30} defaultValue={a.phone} className={fieldClass} />
+              </div>
+              <div>
+                <label htmlFor="whatsapp" className={labelClass}>WhatsApp</label>
+                <input id="whatsapp" name="whatsapp" maxLength={30} defaultValue={a.whatsapp ?? ""} className={fieldClass} />
+              </div>
+              <div className="sm:col-span-2">
+                <label htmlFor="address" className={labelClass}>Address</label>
+                <textarea id="address" name="address" required minLength={5} maxLength={500} rows={2} defaultValue={a.address} className={fieldClass} />
+              </div>
+              <div className="sm:col-span-2">
+                <label htmlFor="qualification" className={labelClass}>Qualification</label>
+                <input id="qualification" name="qualification" maxLength={1000} defaultValue={a.qualification ?? ""} className={fieldClass} />
+              </div>
+              <div className="sm:col-span-2">
+                <label htmlFor="experience" className={labelClass}>Teaching experience</label>
+                <textarea id="experience" name="experience" maxLength={3000} rows={3} defaultValue={a.experience ?? ""} className={fieldClass} />
+              </div>
+
+              {a.status === "approved" && !a.faculty_user_id && (
+                <>
+                  <div className="sm:col-span-2">
+                    <label htmlFor="assigned_email" className={labelClass}>Wellthyfy faculty mail id</label>
+                    <input
+                      id="assigned_email"
+                      name="assigned_email"
+                      type="email"
+                      required
+                      defaultValue={a.assigned_email ?? ""}
+                      pattern="[^@\s]+@wellthyfy\.in"
+                      title="Must end in @wellthyfy.in"
+                      className={fieldClass}
+                    />
+                    <p className="mt-1.5 text-xs text-ink-soft">
+                      Changing it creates a new invitation link and emails it; the old link stops working.
+                    </p>
+                  </div>
+                  <label className="flex items-center gap-2.5 text-sm text-ink sm:col-span-2">
+                    <input type="checkbox" name="send_invite" defaultChecked className="size-4 accent-well-600" />
+                    Send the invitation email to the personal email after saving
+                  </label>
+                </>
+              )}
+
+              <div className="sm:col-span-2">
+                <button
+                  type="submit"
+                  className="rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform hover:-translate-y-0.5"
+                >
+                  Save changes
+                </button>
+              </div>
+            </form>
+          </details>
+
           <Block title="Applicant">
             <dl className="grid gap-5 sm:grid-cols-2">
               <Fact label="Email">

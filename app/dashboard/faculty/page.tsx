@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, EyeOff, MessageSquareWarning, Pencil, Plus, Send, Undo2 } from "lucide-react";
+import { CalendarDays, EyeOff, MessageSquareWarning, Pencil, Plus, Send, Undo2, Layers } from "lucide-react";
 import { DashboardShell, EmptyState, StatCard } from "@/components/platform/DashboardShell";
 import { accentStyles, cn } from "@/lib/accents";
 import {
@@ -190,6 +190,13 @@ export default async function FacultyDashboard() {
                           View
                         </Link>
                       )}
+                      <Link
+                        href={`/dashboard/faculty/courses/${course.id}/modules`}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-navy-300 bg-navy-50 px-4 py-2 text-xs font-semibold text-navy-800 transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy-100"
+                      >
+                        <Layers className="size-3.5" strokeWidth={2.4} />
+                        Modules
+                      </Link>
                       {course.mode !== "recorded" && (
                         <Link
                           href={`/dashboard/faculty/courses/${course.id}/batches`}

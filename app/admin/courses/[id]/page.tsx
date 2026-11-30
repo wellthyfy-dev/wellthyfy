@@ -15,6 +15,7 @@ import {
   type Course,
 } from "@/lib/platform";
 import { requireAdmin } from "@/lib/supabase/auth";
+import type { OutlineItem } from "@/lib/lessons";
 
 const NOTICES: Record<string, { tone: "ok" | "warn"; text: string }> = {
   approved: { tone: "ok", text: "Approved. The course is live and the faculty has been emailed." },
@@ -71,6 +72,9 @@ export default async function AdminCourseDetail({
         .eq("id", c.faculty_id)
         .maybeSingle()
     : { data: null };
+
+  const { data: outlineRows } = await supabase.rpc("course_outline", { p_course: c.id });
+  const outline = (outlineRows ?? []) as OutlineItem[];
 
   const meta = CATEGORY_META[c.category];
   const banner = notice ? NOTICES[notice] : undefined;
@@ -198,6 +202,40 @@ export default async function AdminCourseDetail({
                     </ol>
                   ) : (
                     <span className="text-ink-soft">Not provided</span>
+                  )}
+                </Fact>
+              </div>
+              <div className="sm:col-span-2">
+                <Fact label={`Recorded modules (${outline.length})`}>
+                  {outline.length === 0 ? (
+                    <span className="text-ink-soft">None yet</span>
+                  ) : (
+                    <>
+                      <ol className="mt-1 grid gap-1.5">
+                        {outline.map((m, i) => (
+                          <li key={m.id} className="flex gap-2.5">
+                            <span className="w-5 shrink-0 text-right font-semibold tabular-nums text-navy-700/50">
+                              {i + 1}
+                            </span>
+                            <span>
+                              {m.title}
+                              <span className="ml-2 text-xs text-ink-soft">
+                                {[m.has_text && "text", m.has_video && "video", m.has_pdf && "PDF", m.is_preview && "free preview"]
+                                  .filter(Boolean)
+                                  .join(" · ") || "empty"}
+                              </span>
+                            </span>
+                          </li>
+                        ))}
+                      </ol>
+                      <Link
+                        href={`/learn/${c.slug}`}
+                        className="mt-3 inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white px-4 py-2 text-sm font-semibold text-navy-800 transition-colors hover:bg-navy-50"
+                      >
+                        Review modules as a student
+                        <ExternalLink className="size-3.5" />
+                      </Link>
+                    </>
                   )}
                 </Fact>
               </div>

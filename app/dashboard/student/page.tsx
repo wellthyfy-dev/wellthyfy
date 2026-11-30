@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   AlertCircle,
+  Award,
   BookOpen,
   CalendarDays,
   ChevronDown,
@@ -30,6 +31,7 @@ import {
 import { STATUS_LABELS, formatINR, type Order } from "@/lib/platform";
 import { requireProfile } from "@/lib/supabase/auth";
 import { chooseBatch } from "./actions";
+import { percent } from "@/lib/lessons";
 
 export const metadata: Metadata = {
   title: "Student dashboard",
@@ -84,6 +86,30 @@ export default async function StudentDashboard({
   const spent = orders
     .filter((o) => o.status === "verified")
     .reduce((sum, o) => sum + o.amount_inr, 0);
+
+  // ── Recorded courses: modules, progress and certificates ──
+  const verifiedCourseIds = [...new Set(orders.filter((o) => o.status === "verified").map((o) => o.course_id))];
+  const [{ data: lessonRows }, { data: progressRows }, { data: certRows }, { data: courseRows }] =
+    verifiedCourseIds.length
+      ? await Promise.all([
+          supabase.from("course_lessons").select("id, course_id").in("course_id", verifiedCourseIds),
+          supabase.from("lesson_progress").select("lesson_id, course_id").eq("student_id", profile.id),
+          supabase.from("certificates").select("course_id, code").eq("student_id", profile.id),
+          supabase.from("courses").select("id, slug, title, cover_url").in("id", verifiedCourseIds),
+        ])
+      : [{ data: [] }, { data: [] }, { data: [] }, { data: [] }];
+  const lessonIds = new Set(((lessonRows ?? []) as { id: string }[]).map((l) => l.id));
+  const learning = ((courseRows ?? []) as { id: string; slug: string; title: string; cover_url: string | null }[])
+    .map((c) => {
+      const total = ((lessonRows ?? []) as { course_id: string }[]).filter((l) => l.course_id === c.id).length;
+      const done = ((progressRows ?? []) as { lesson_id: string; course_id: string }[]).filter(
+        (p) => p.course_id === c.id && lessonIds.has(p.lesson_id),
+      ).length;
+      const cert = ((certRows ?? []) as { course_id: string; code: string }[]).find((x) => x.course_id === c.id);
+      return { ...c, total, done, pct: percent(done, total), certificate: cert?.code ?? null };
+    })
+    .filter((c) => c.total > 0)
+    .sort((a, b) => Number(a.pct === 100) - Number(b.pct === 100) || b.pct - a.pct);
 
   // ── Enrolments with no batch yet: offer the course's open batches ──
   // (e.g. paid before the faculty created any batch).
@@ -192,6 +218,70 @@ export default async function StudentDashboard({
         <StatCard label="Awaiting verification" value={waiting} tone="gold" />
         <StatCard label="Total paid" value={formatINR(spent)} tone="navy" />
       </div>
+
+      {learning.length > 0 && (
+        <section id="courses" className="mt-12 scroll-mt-28">
+          <h2 className="text-xl font-semibold sm:text-2xl">My courses</h2>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {learning.map((c) => (
+              <li
+                key={c.id}
+                className="flex flex-col overflow-hidden rounded-2xl border border-navy-900/7 bg-white/90 shadow-soft backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift"
+              >
+                <div className="relative aspect-[16/8] bg-gradient-to-br from-well-500 via-navy-600 to-navy-800">
+                  {c.cover_url && (
+                    // eslint-disable-next-line @next/next/no-img-element -- storage URL
+                    <img src={c.cover_url} alt="" className="absolute inset-0 size-full object-cover" />
+                  )}
+                  {c.certificate && (
+                    <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-gold-800 shadow-soft">
+                      <Award className="size-3.5" /> Certified
+                    </span>
+                  )}
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="font-semibold leading-snug text-ink">{c.title}</h3>
+                  <div className="mt-4">
+                    <div className="h-2 overflow-hidden rounded-full bg-navy-900/8">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-well-500 to-navy-600"
+                        style={{ width: `${c.pct}%` }}
+                      />
+                    </div>
+                    <p className="mt-1.5 text-xs text-ink-soft">
+                      {c.pct}% complete · {c.done}/{c.total} modules
+                    </p>
+                  </div>
+                  <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
+                    <Link
+                      href={`/learn/${c.slug}`}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-4 py-2 text-xs font-semibold text-white shadow-glow-green transition-transform hover:-translate-y-0.5"
+                    >
+                      <PlayCircle className="size-3.5" />
+                      {c.done === 0 ? "Start course" : c.pct === 100 ? "Review course" : "Continue"}
+                    </Link>
+                    {c.certificate ? (
+                      <Link
+                        href={`/certificates/${c.certificate}`}
+                        className="text-xs font-semibold text-gold-800 underline underline-offset-4"
+                      >
+                        View certificate
+                      </Link>
+                    ) : c.pct === 100 ? (
+                      <Link
+                        href={`/learn/${c.slug}`}
+                        className="text-xs font-semibold text-gold-800 underline underline-offset-4"
+                      >
+                        Claim certificate
+                      </Link>
+                    ) : null}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {(batchIds.length > 0 || classNotice) && (
         <section id="classes" className="mt-12 scroll-mt-28">

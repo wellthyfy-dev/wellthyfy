@@ -46,6 +46,8 @@ import {
 import { whatsappUrl } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
 import { getSessionProfile } from "@/lib/supabase/auth";
+import CourseOutline from "@/components/platform/CourseOutline";
+import type { OutlineItem } from "@/lib/lessons";
 
 export const dynamic = "force-dynamic";
 
@@ -106,6 +108,12 @@ export default async function CourseDetailPage({
 
   // Open batches students can pick, with live seat counts.
   const db = await createClient();
+
+  // Recorded modules (titles only; content needs enrolment).
+  const { data: outlineRows } = await db.rpc("course_outline", { p_course: course.id });
+  const outline = (outlineRows ?? []) as OutlineItem[];
+  const canLearn =
+    existing?.status === "verified" || profile?.id === course.faculty_id || Boolean(profile?.is_admin);
   const { data: batchRows } = await db
     .from("batches")
     .select("*")
@@ -336,7 +344,11 @@ export default async function CourseDetailPage({
               </div>
             </div>
 
-            {modulesUrl && (
+            {outline.length > 0 && (
+              <CourseOutline slug={course.slug} items={outline} unlocked={canLearn} />
+            )}
+
+            {outline.length === 0 && modulesUrl && (
               <div className="mt-10">
                 <h2 className="text-xl font-semibold sm:text-2xl">Modules</h2>
                 <a
@@ -359,7 +371,7 @@ export default async function CourseDetailPage({
               </div>
             )}
 
-            {!modulesUrl && course.modules && (
+            {outline.length === 0 && !modulesUrl && course.modules && (
               <div className="mt-10">
                 <h2 className="text-xl font-semibold sm:text-2xl">Modules</h2>
                 <ol className="mt-4 grid gap-2.5">
@@ -409,6 +421,14 @@ export default async function CourseDetailPage({
                     <p className="mt-1 text-xs leading-relaxed text-ink-soft">
                       UTR <span className="font-mono">{existing.utr}</span>
                     </p>
+                    {existing.status === "verified" && outline.length > 0 && (
+                      <Link
+                        href={`/learn/${course.slug}`}
+                        className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-5 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform hover:-translate-y-0.5"
+                      >
+                        Start learning
+                      </Link>
+                    )}
                     <Link
                       href="/dashboard/student"
                       className="mt-3 inline-block text-xs font-semibold text-navy-800 underline underline-offset-4"
