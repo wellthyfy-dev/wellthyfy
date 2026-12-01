@@ -30,11 +30,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   ]);
 
   return (
-    <div className="relative pb-24 pt-28 md:pt-36">
+    <div className="relative pb-20 pt-8 md:pt-10">
       <div className="container-page">
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-navy-700 to-navy-900 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white">
+            <span className="inline-flex items-center gap-2 rounded-full bg-navy-800 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white">
               <ShieldCheck className="size-3.5" strokeWidth={2.4} />
               Admin
             </span>
@@ -52,7 +52,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <form action="/auth/signout" method="post">
             <button
               type="submit"
-              className="rounded-full border border-navy-200 bg-white/80 px-4 py-2.5 text-sm font-semibold text-navy-800 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft"
+              className="rounded-full border border-navy-200 bg-white/80 px-4 py-2.5 text-sm font-semibold text-navy-800 backdrop-blur-sm transition-all duration-300 hover:shadow-soft"
             >
               Sign out
             </button>

@@ -1,49 +1,36 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Menu, Phone } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import CourseSearch from "@/components/layout/CourseSearch";
+import { Button, buttonVariants } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Logo } from "@/components/ui/Logo";
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { createClient } from "@/lib/supabase/client";
-import { cn } from "@/lib/accents";
+import { cn } from "@/lib/utils";
 import { navLinks, siteConfig } from "@/lib/site";
 
-
-/** Auth entry point. Becomes a dashboard link once signed in. */
-function AuthButton({
-  label,
-  href,
-  variant,
-  className,
-}: {
-  label: string;
-  href: string;
-  variant: "ghost" | "solid";
-  className?: string;
-}) {
-  return (
-    <Link
-      href={href}
-      className={cn(
-        "inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 focus-visible:outline-navy-700",
-        variant === "ghost"
-          ? "border border-navy-200 bg-white/70 text-navy-800 hover:border-navy-300 hover:bg-white hover:shadow-sm"
-          : "bg-gradient-to-r from-well-600 to-navy-700 text-white shadow-glow-green hover:from-well-500 hover:to-navy-600 hover:shadow-lift",
-        className,
-      )}
-    >
-      {label}
-    </Link>
-  );
-}
+/** Course areas shown under "Explore"; each anchors to its section on /courses. */
+const EXPLORE = [
+  { label: "Wellness", href: "/courses#wellness", hint: "Nutrition, yoga, stress" },
+  { label: "Wealth", href: "/courses#wealth", hint: "Money, investing, business" },
+  { label: "Happiness", href: "/courses#happiness", hint: "Mindset, relationships" },
+  { label: "Career skills", href: "/courses#professional", hint: "Beautician, yoga, marketing" },
+];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const [signedIn, setSignedIn] = useState(false);
+  const [open, setOpen] = useState(false);
 
   // Read auth in the browser rather than in the layout: touching cookies
   // server-side would make every marketing page render dynamically.
@@ -62,170 +49,200 @@ export default function Navbar() {
     };
   }, []);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
-  // Lock body scroll while the mobile sheet is open.
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
+  // "Home" is the logo; "Courses" lives under Explore.
+  const links = navLinks.filter((l) => l.href !== "/" && l.href !== "/courses");
 
   return (
-    <>
-      <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-          scrolled
-            ? "border-b border-navy-900/[0.07] bg-white/75 shadow-[0_4px_30px_-12px_rgba(14,34,51,0.16)] backdrop-blur-xl backdrop-saturate-150"
-            : "border-b border-transparent bg-transparent",
-        )}
+    <header className="sticky top-0 z-50 border-b border-border bg-white">
+      <nav
+        aria-label="Primary"
+        className="container-page flex h-[4.5rem] items-center gap-3 lg:h-20 lg:gap-5"
       >
-        <nav
-          aria-label="Primary"
-          className="container-page flex h-[4.6rem] items-center justify-between gap-4 sm:h-24 md:h-[6.5rem]"
-        >
-          <Link href="/" className="shrink-0 rounded-lg" aria-label={`${siteConfig.name} — home`}>
-            <Logo variant="header" priority />
-          </Link>
+        <Link href="/" className="shrink-0" aria-label={`${siteConfig.name} home`}>
+          <Logo variant="header" priority />
+        </Link>
 
-          {/* Centre links */}
-          <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 xl:flex">
-            {navLinks.map((link) => {
-              const current = isActive(link.href);
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    aria-current={current ? "page" : undefined}
-                    className={cn(
-                      "relative block rounded-full px-4 py-2 text-[0.9rem] font-medium transition-colors duration-300",
-                      current ? "text-navy-800" : "text-ink-soft hover:text-navy-800",
-                    )}
-                  >
-                    {current && (
-                      <motion.span
-                        layoutId="nav-pill"
-                        className="absolute inset-0 -z-10 rounded-full bg-well-50 ring-1 ring-well-200/70"
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      />
-                    )}
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-
-          {/* Right actions */}
-          <div className="hidden items-center gap-2.5 lg:flex">
-            {signedIn ? (
-              <AuthButton label="My dashboard" href="/dashboard" variant="solid" />
-            ) : (
-              <>
-                <AuthButton label="Student Login" href="/student" variant="ghost" />
-                <AuthButton label="Become a Faculty" href="/become-a-faculty" variant="solid" />
-              </>
-            )}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-navy-200 bg-white/80 text-navy-800 shadow-sm transition-colors hover:bg-white xl:hidden"
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <button
+                type="button"
+                className="hidden items-center gap-1 rounded-md px-2 py-2 text-sm text-ink hover:text-well-700 lg:inline-flex"
+              />
+            }
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
-        </nav>
-      </header>
+            Explore
+            <ChevronDown className="size-4" aria-hidden="true" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="w-64">
+            {EXPLORE.map((item) => (
+              <DropdownMenuItem
+                key={item.href}
+                render={<Link href={item.href} />}
+                className="flex-col items-start gap-0.5 py-2"
+              >
+                <span className="font-medium text-ink">{item.label}</span>
+                <span className="text-xs text-ink-soft">{item.hint}</span>
+              </DropdownMenuItem>
+            ))}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem render={<Link href="/courses" />} className="font-medium">
+              Browse all courses
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
 
-      {/* Mobile sheet */}
-      <AnimatePresence>
-        {open && (
-          <>
-            <motion.div
-              className="fixed inset-0 z-40 bg-navy-950/45 backdrop-blur-sm xl:hidden"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setOpen(false)}
-            />
-            <motion.div
-              id="mobile-menu"
-              className="fixed inset-x-0 top-[4.6rem] z-[45] mx-3 sm:top-24 md:top-[6.5rem] overflow-hidden rounded-3xl border border-well-100 bg-white/95 p-5 shadow-lift backdrop-blur-xl xl:hidden"
-              initial={{ opacity: 0, y: -16, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -16, scale: 0.97 }}
-              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+        <CourseSearch className="hidden flex-1 md:block" />
+
+        <ul className="hidden items-center xl:flex">
+          {links.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={cn(
+                  "rounded-md px-3 py-2 text-sm transition-colors hover:text-well-700",
+                  isActive(link.href) ? "font-medium text-well-700" : "text-ink",
+                )}
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link
+              href="/become-a-faculty"
+              className="rounded-md px-3 py-2 text-sm text-ink transition-colors hover:text-well-700"
             >
-              <ul className="flex flex-col gap-1">
-                {navLinks.map((link, i) => (
-                  <motion.li
-                    key={link.href}
-                    initial={{ opacity: 0, x: -14 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.05 + i * 0.05 }}
-                  >
-                    <Link
-                      href={link.href}
-                      onClick={() => setOpen(false)}
-                      className="flex items-center justify-between rounded-2xl px-4 py-3.5 text-base font-medium text-ink transition-colors hover:bg-well-50 hover:text-well-700"
+              Teach on Wellthyfy
+            </Link>
+          </li>
+        </ul>
+
+        <div className="ml-auto hidden items-center gap-2 lg:flex">
+          {signedIn ? (
+            <Link href="/dashboard" className={cn(buttonVariants(), "h-10 px-4 text-sm font-semibold")}>
+              My learning
+            </Link>
+          ) : (
+            <>
+              <Link
+                href="/student"
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "h-10 border-ink px-4 text-sm font-semibold text-ink",
+                )}
+              >
+                Log in
+              </Link>
+              <Link
+                href="/signup?role=student"
+                className={cn(buttonVariants(), "h-10 bg-ink px-4 text-sm font-semibold hover:bg-ink/85")}
+              >
+                Sign up
+              </Link>
+            </>
+          )}
+        </div>
+
+        {/* Mobile */}
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon-lg"
+                className="ml-auto lg:hidden"
+                aria-label="Open menu"
+              />
+            }
+          >
+            <Menu className="size-5" />
+          </SheetTrigger>
+          <SheetContent side="right" className="w-[85vw] max-w-sm gap-0 p-0">
+            <SheetTitle className="border-b border-border px-5 py-4 text-base">Menu</SheetTitle>
+            <div className="flex-1 overflow-y-auto px-5 py-4">
+              <CourseSearch onDone={() => setOpen(false)} />
+
+              <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-ink-soft">
+                Explore
+              </p>
+              <ul className="mt-2">
+                {EXPLORE.map((item) => (
+                  <li key={item.href}>
+                    <SheetClose
+                      render={<Link href={item.href} />}
+                      className="block rounded-md py-2.5 text-sm text-ink hover:text-well-700"
                     >
-                      {link.label}
-                      <span className="size-1.5 rounded-full bg-gold-400" aria-hidden="true" />
-                    </Link>
-                  </motion.li>
+                      {item.label}
+                    </SheetClose>
+                  </li>
                 ))}
               </ul>
 
-              <div className="mt-4 grid gap-2.5 border-t border-navy-900/8 pt-4">
-                {signedIn ? (
-                  <AuthButton
-                    label="My dashboard"
-                    href="/dashboard"
-                    variant="solid"
-                    className="w-full py-3"
-                  />
-                ) : (
-                  <>
-                    <AuthButton
-                      label="Student Login"
-                      href="/student"
-                      variant="ghost"
-                      className="w-full py-3"
-                    />
-                    <AuthButton
-                      label="Become a Faculty"
-                      href="/become-a-faculty"
-                      variant="solid"
-                      className="w-full py-3"
-                    />
-                  </>
+              <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-ink-soft">
+                Wellthyfy
+              </p>
+              <ul className="mt-2">
+                {[...navLinks, { label: "Teach on Wellthyfy", href: "/become-a-faculty" }].map(
+                  (link) => (
+                    <li key={link.href}>
+                      <SheetClose
+                        render={<Link href={link.href} />}
+                        className={cn(
+                          "block rounded-md py-2.5 text-sm hover:text-well-700",
+                          isActive(link.href) ? "font-medium text-well-700" : "text-ink",
+                        )}
+                      >
+                        {link.label}
+                      </SheetClose>
+                    </li>
+                  ),
                 )}
-                <a
-                  href={siteConfig.phoneHref}
-                  className="mt-1 flex items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-navy-800 transition-colors hover:text-well-700"
+              </ul>
+            </div>
+
+            <div className="grid gap-2 border-t border-border p-5">
+              {signedIn ? (
+                <SheetClose
+                  render={<Link href="/dashboard" />}
+                  className={cn(buttonVariants(), "h-11 text-sm font-semibold")}
                 >
-                  <Phone className="size-4" />
-                  {siteConfig.phone}
-                </a>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-    </>
+                  My learning
+                </SheetClose>
+              ) : (
+                <>
+                  <SheetClose
+                    render={<Link href="/signup?role=student" />}
+                    className={cn(buttonVariants(), "h-11 bg-ink text-sm font-semibold hover:bg-ink/85")}
+                  >
+                    Sign up
+                  </SheetClose>
+                  <SheetClose
+                    render={<Link href="/student" />}
+                    className={cn(
+                      buttonVariants({ variant: "outline" }),
+                      "h-11 border-ink text-sm font-semibold text-ink",
+                    )}
+                  >
+                    Log in
+                  </SheetClose>
+                </>
+              )}
+              <a
+                href={siteConfig.phoneHref}
+                className="mt-1 flex items-center justify-center gap-2 py-2 text-sm text-ink-soft hover:text-ink"
+              >
+                <Phone className="size-4" />
+                {siteConfig.phone}
+              </a>
+            </div>
+          </SheetContent>
+        </Sheet>
+      </nav>
+    </header>
   );
 }

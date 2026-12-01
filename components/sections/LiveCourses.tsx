@@ -48,7 +48,7 @@ export default async function LiveCourses({ embedded = false }: { embedded?: boo
           <div className="mt-12 text-center">
             <Link
               href="/courses"
-              className="group inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white/80 px-7 py-3.5 text-sm font-semibold text-navy-800 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft"
+              className="group inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white/80 px-7 py-3.5 text-sm font-semibold text-navy-800 backdrop-blur-sm transition-all duration-300 hover:shadow-soft"
             >
               See every course
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />

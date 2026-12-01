@@ -11,10 +11,10 @@ import { cn } from "@/lib/accents";
  * on desktop.
  */
 const VARIANTS = {
-  /** ≈174px → 232px → 247px wide. */
-  header: "h-12 sm:h-16 md:h-[4.25rem]",
+  /** ≈160px → 175px → 200px wide, sized for the 72–80px header bar. */
+  header: "h-11 sm:h-12 lg:h-14",
   /** ≈290px wide — the footer has room at every width. */
-  footer: "h-20",
+  footer: "h-14",
 } as const;
 
 export function Logo({
@@ -34,7 +34,7 @@ export function Logo({
       height={331}
       priority={priority}
       sizes="(max-width: 640px) 180px, 300px"
-      className={cn("w-auto shrink-0 transition-all duration-300", VARIANTS[variant], className)}
+      className={cn("w-auto shrink-0", VARIANTS[variant], className)}
     />
   );
 }

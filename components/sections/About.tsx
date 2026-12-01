@@ -97,9 +97,9 @@ export default function About({ variant = "full" }: { variant?: "full" | "teaser
               <Link
                 href={teaser ? "/about" : "/services"}
                 className={cn(
-                  "group mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5",
+                  "group mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-300",
                   teaser
-                    ? "bg-gradient-to-r from-well-600 to-navy-700 text-white shadow-glow-green hover:shadow-lift"
+                    ? "bg-well-700 text-white shadow-glow-green hover:shadow-lift"
                     : "border border-navy-200 bg-white/80 text-navy-800 backdrop-blur-sm hover:border-navy-300 hover:shadow-soft",
                 )}
               >
@@ -119,7 +119,7 @@ export default function About({ variant = "full" }: { variant?: "full" | "teaser
                 <StaggerItem key={pillar.title}>
                   <article
                     className={cn(
-                      "group relative h-full overflow-hidden rounded-3xl border border-navy-900/7 bg-white/85 p-7 shadow-soft backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-lift ring-brand-hover",
+                      "group relative h-full overflow-hidden rounded-3xl border border-navy-900/7 bg-white/85 p-7 shadow-soft backdrop-blur-sm transition-all duration-500 hover:shadow-lift ring-brand-hover",
                     )}
                   >
                     {/* Corner tint that blooms on hover */}

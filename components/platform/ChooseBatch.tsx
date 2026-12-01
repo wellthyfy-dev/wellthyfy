@@ -12,7 +12,7 @@ function JoinButton({ disabled }: { disabled: boolean }) {
     <button
       type="submit"
       disabled={disabled || pending}
-      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-5 py-2.5 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-60"
+      className="inline-flex items-center gap-2 rounded-full bg-well-700 px-5 py-2.5 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 disabled:translate-y-0 disabled:opacity-60"
     >
       {pending && <Loader2 className="size-4 animate-spin" />}
       Join this batch

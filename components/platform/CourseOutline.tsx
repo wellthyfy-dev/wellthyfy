@@ -17,20 +17,20 @@ export default function CourseOutline({
   const pdfs = items.filter((i) => i.has_pdf).length;
 
   return (
-    <div className="mt-10">
-      <h2 className="text-xl font-semibold sm:text-2xl">Course content</h2>
+    <section>
+      <h2 className="text-xl sm:text-2xl">Course content</h2>
       <p className="mt-1.5 text-sm text-ink-soft">
         {items.length} module{items.length === 1 ? "" : "s"}
         {videos > 0 && ` · ${videos} video${videos === 1 ? "" : "s"}`}
         {pdfs > 0 && ` · ${pdfs} PDF${pdfs === 1 ? "" : "s"}`} · Certificate on completion
       </p>
 
-      <ol className="mt-4 overflow-hidden rounded-2xl border border-navy-900/7 bg-white/85 shadow-soft backdrop-blur-sm">
+      <ol className="mt-4 overflow-hidden rounded-lg border border-border">
         {items.map((item, i) => {
           const open = unlocked || item.is_preview;
           const inner = (
             <>
-              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-navy-50 text-xs font-bold text-navy-800">
+              <span className="w-5 shrink-0 text-sm font-bold text-ink-soft">
                 {i + 1}
               </span>
               <span className="min-w-0 flex-1">
@@ -54,20 +54,20 @@ export default function CourseOutline({
                 </span>
               </span>
               {unlocked ? null : item.is_preview ? (
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-gold-200 bg-gold-50 px-2.5 py-1 text-[11px] font-semibold text-gold-800">
+                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-well-700 underline underline-offset-2">
                   <Eye className="size-3" /> Free preview
                 </span>
               ) : (
-                <Lock className="size-4 shrink-0 text-navy-900/30" />
+                <Lock className="size-4 shrink-0 text-ink-soft/50" />
               )}
             </>
           );
           const cls =
-            "flex items-center gap-3.5 border-b border-navy-900/6 px-4 py-3.5 last:border-0 sm:px-5";
+            "flex items-center gap-3.5 border-b border-border px-4 py-3.5 sm:px-5";
           return (
             <li key={item.id}>
               {open ? (
-                <Link href={`/learn/${slug}/${item.id}`} className={`${cls} transition-colors hover:bg-well-50/60`}>
+                <Link href={`/learn/${slug}/${item.id}`} className={`${cls} transition-colors hover:bg-canvas`}>
                   {inner}
                 </Link>
               ) : (
@@ -76,13 +76,11 @@ export default function CourseOutline({
             </li>
           );
         })}
-        <li className="flex items-center gap-3.5 bg-gold-50/60 px-4 py-3.5 sm:px-5">
-          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-white">
-            <Award className="size-3.5" />
-          </span>
+        <li className="flex items-center gap-3.5 bg-canvas px-4 py-3.5 sm:px-5">
+          <Award className="size-5 shrink-0 text-gold-600" />
           <span className="text-sm font-medium text-ink">Certificate of completion</span>
         </li>
       </ol>
-    </div>
+    </section>
   );
 }

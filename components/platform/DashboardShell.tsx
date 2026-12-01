@@ -35,7 +35,7 @@ export function DashboardShell({
   const firstName = profile.full_name?.split(" ")[0] ?? "there";
 
   return (
-    <div className="relative pb-24 pt-28 md:pt-36">
+    <div className="relative pb-20 pt-8 md:pt-10">
       <div className="container-page">
         {/* Header */}
         <div className="flex flex-wrap items-start justify-between gap-5">
@@ -44,8 +44,8 @@ export function DashboardShell({
               className={cn(
                 "inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white",
                 isFaculty
-                  ? "bg-gradient-to-r from-navy-600 to-navy-800"
-                  : "bg-gradient-to-r from-well-500 to-well-700",
+                  ? "bg-navy-800"
+                  : "bg-well-700",
               )}
             >
               <RoleIcon className="size-3.5" strokeWidth={2.4} />
@@ -60,7 +60,7 @@ export function DashboardShell({
             {switchTo && (
               <Link
                 href={switchTo.href}
-                className="inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white/80 px-4 py-2.5 text-sm font-semibold text-navy-800 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-navy-300 hover:shadow-soft"
+                className="inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white/80 px-4 py-2.5 text-sm font-semibold text-navy-800 backdrop-blur-sm transition-all duration-300 hover:border-navy-300 hover:shadow-soft"
               >
                 <ArrowLeftRight className="size-4" strokeWidth={2.2} />
                 {switchTo.label}
@@ -68,7 +68,7 @@ export function DashboardShell({
             )}
             <Link
               href="/dashboard/profile"
-              className="inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white/80 px-4 py-2.5 text-sm font-semibold text-navy-800 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-navy-300 hover:shadow-soft"
+              className="inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white/80 px-4 py-2.5 text-sm font-semibold text-navy-800 backdrop-blur-sm transition-all duration-300 hover:border-navy-300 hover:shadow-soft"
             >
               <UserPen className="size-4" strokeWidth={2.2} />
               Edit profile
@@ -76,7 +76,7 @@ export function DashboardShell({
             <form action="/auth/signout" method="post">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white/80 px-4 py-2.5 text-sm font-semibold text-navy-800 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-navy-300 hover:shadow-soft"
+                className="inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white/80 px-4 py-2.5 text-sm font-semibold text-navy-800 backdrop-blur-sm transition-all duration-300 hover:border-navy-300 hover:shadow-soft"
               >
                 <LogOut className="size-4" strokeWidth={2.2} />
                 Sign out

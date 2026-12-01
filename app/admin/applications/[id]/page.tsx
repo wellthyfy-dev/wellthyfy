@@ -273,7 +273,7 @@ export default async function ApplicationDetail({
               <div className="sm:col-span-2">
                 <button
                   type="submit"
-                  className="rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform hover:-translate-y-0.5"
+                  className="rounded-full bg-well-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform"
                 >
                   Save changes
                 </button>
@@ -426,7 +426,7 @@ export default async function ApplicationDetail({
         </div>
 
         {/* Decision rail */}
-        <aside className="grid content-start gap-5 lg:sticky lg:top-28 lg:self-start">
+        <aside className="grid content-start gap-5 lg:sticky lg:top-24 lg:self-start">
           {a.status === "pending" && (
             <ReviewPanel applicationId={a.id} suggestedLocalPart={suggestLocalPart(a.full_name)} />
           )}
@@ -476,7 +476,7 @@ export default async function ApplicationDetail({
                 {courseRow && (
                   <Link
                     href={`/courses/${courseRow.slug}`}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-5 py-2.5 text-sm font-semibold text-white"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-well-700 px-5 py-2.5 text-sm font-semibold text-white"
                   >
                     {courseRow.status === "published"
                       ? "View live course"

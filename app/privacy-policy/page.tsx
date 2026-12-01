@@ -83,7 +83,7 @@ const contactRows = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="relative pb-24 pt-32 md:pt-40">
+    <div className="relative pb-20 pt-8 md:pt-10">
       <div className="container-page">
         {/* Header */}
         <div className="mx-auto max-w-3xl">
@@ -148,7 +148,7 @@ export default function PrivacyPolicyPage() {
         {/* Body */}
         <div className="mx-auto mt-14 grid max-w-6xl gap-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14">
           {/* Contents */}
-          <nav aria-label="Privacy Policy contents" className="lg:sticky lg:top-32 lg:self-start">
+          <nav aria-label="Privacy Policy contents" className="lg:sticky lg:top-24 lg:self-start">
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-navy-700/70">
               Contents
             </p>
@@ -213,7 +213,7 @@ export default function PrivacyPolicyPage() {
               </p>
 
               <div className="mt-6 overflow-hidden rounded-3xl border border-navy-900/7 bg-white/85 shadow-soft backdrop-blur-sm">
-                <div className="h-1 w-full bg-gradient-to-r from-well-600 via-navy-700 to-gold-500" />
+                <div className="h-1 w-full bg-well-700" />
                 <div className="p-6 sm:p-7">
                   <p className="font-display text-lg font-semibold text-ink sm:text-xl">
                     {policyMeta.legalName}

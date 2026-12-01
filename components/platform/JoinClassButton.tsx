@@ -47,7 +47,7 @@ export default function JoinClassButton({
         href={`/classes/${sessionId}/join`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-well-700 px-5 py-2.5 text-sm font-semibold text-white shadow-glow-green transition-transform hover:-translate-y-0.5"
+        className="inline-flex items-center gap-2 rounded-full bg-well-700 px-5 py-2.5 text-sm font-semibold text-white shadow-glow-green transition-transform"
       >
         <PlayCircle className="size-4.5" />
         {now >= start ? "Join class — live now" : "Join class"}

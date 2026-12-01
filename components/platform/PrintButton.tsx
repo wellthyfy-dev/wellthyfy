@@ -8,7 +8,7 @@ export default function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform hover:-translate-y-0.5"
+      className="inline-flex items-center gap-2 rounded-full bg-well-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform"
     >
       <Download className="size-4" />
       Download PDF

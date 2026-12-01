@@ -89,7 +89,7 @@ export default async function LessonPage({
   );
 
   return (
-    <div className="relative pb-24 pt-24 md:pt-28">
+    <div className="relative pb-20 pt-6 md:pt-8">
       <div className="mx-auto grid w-full max-w-[90rem] gap-8 px-4 sm:px-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-0 lg:px-0">
         {/* ── Outline ── */}
         <aside className="lg:sticky lg:top-24 lg:h-[calc(100svh-6rem)] lg:overflow-y-auto lg:border-r lg:border-navy-900/8 lg:px-6 lg:py-8">
@@ -112,7 +112,7 @@ export default async function LessonPage({
               </div>
               <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-navy-900/8">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-well-500 to-navy-600 transition-all"
+                  className="h-full rounded-full bg-well-700 transition-all"
                   style={{ width: `${pct}%` }}
                 />
               </div>
@@ -180,7 +180,7 @@ export default async function LessonPage({
                   <p className="text-sm font-semibold text-ink">All modules complete!</p>
                   <button
                     type="submit"
-                    className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-gold-500 to-gold-700 px-4 py-2 text-xs font-semibold text-white"
+                    className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-4 py-2 text-xs font-semibold text-white"
                   >
                     <Award className="size-3.5" />
                     Claim certificate
@@ -290,7 +290,7 @@ export default async function LessonPage({
                     {next && (
                       <Link
                         href={`/learn/${slug}/${next.id}`}
-                        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform hover:-translate-y-0.5"
+                        className="inline-flex items-center gap-2 rounded-full bg-well-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform"
                       >
                         Next module
                         <ArrowRight className="size-4" />
@@ -303,7 +303,7 @@ export default async function LessonPage({
                     <input type="hidden" name="next_id" value={next?.id ?? ""} />
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform hover:-translate-y-0.5"
+                      className="inline-flex items-center gap-2 rounded-full bg-well-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform"
                     >
                       <CheckCircle2 className="size-4" />
                       {next ? "Mark complete & continue" : "Mark complete"}
@@ -322,7 +322,7 @@ export default async function LessonPage({
               ) : (
                 <Link
                   href={`/courses/${slug}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green"
+                  className="inline-flex items-center gap-2 rounded-full bg-well-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green"
                 >
                   <PlayCircle className="size-4" />
                   Enrol for {course.price_inr === 0 ? "free" : formatINR(course.price_inr)} to unlock all modules
@@ -336,7 +336,7 @@ export default async function LessonPage({
                 className="mt-10 flex flex-wrap items-center gap-5 rounded-3xl border border-gold-200 bg-gradient-to-br from-gold-50 via-white to-well-50 p-6 shadow-soft sm:p-8"
               >
                 {hidden}
-                <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-white shadow-lift">
+                <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gold-500 text-white shadow-lift">
                   <Award className="size-7" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -347,7 +347,7 @@ export default async function LessonPage({
                 </span>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold-500 to-gold-700 px-6 py-3 text-sm font-semibold text-white shadow-lift transition-transform hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-white shadow-lift transition-transform"
                 >
                   <Award className="size-4" />
                   Claim certificate

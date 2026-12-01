@@ -141,7 +141,7 @@ export default function Courses() {
           </p>
           <Link
             href="/courses"
-            className="group mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 via-well-500 to-navy-700 px-7 py-4 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift"
+            className="group mt-8 inline-flex items-center gap-2 rounded-full bg-well-700 px-7 py-4 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:shadow-lift"
           >
             View all {CATALOGUE_COUNT} courses
             <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />

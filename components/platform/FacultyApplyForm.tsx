@@ -31,7 +31,7 @@ function Section({
   return (
     <section className="rounded-3xl border border-navy-900/7 bg-white/90 p-6 shadow-soft backdrop-blur-md sm:p-8">
       <div className="flex items-start gap-3.5">
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-well-400 to-navy-700 text-white">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-well-700 text-white">
           <Icon className="size-5" strokeWidth={2} />
         </span>
         <div>
@@ -340,7 +340,7 @@ export default function FacultyApplyForm() {
       <button
         type="submit"
         disabled={busy}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-well-600 via-well-500 to-navy-700 px-7 py-4 text-base font-semibold text-white shadow-glow-green transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift disabled:translate-y-0 disabled:opacity-70"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-well-700 px-7 py-4 text-base font-semibold text-white shadow-glow-green transition-all duration-300 hover:shadow-lift disabled:translate-y-0 disabled:opacity-70"
       >
         {busy ? (
           <>

@@ -1,60 +1,69 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 /* ==========================================================================
-   Wellthyfy Design Tokens — derived from the brand logo
-   Green (health) · Blue (trust/wealth) · Gold (happiness/growth)
+   Wellthyfy design tokens
+   Brand scales come from the logo: green (health), blue (wealth), gold (happiness).
+   The interface itself is mostly white and ink; brand colour is reserved for
+   actions, links and small accents so pages read as calm and professional.
    ========================================================================== */
 @theme {
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Legacy name used by older components; same family, so headings stay consistent. */
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Green — Health */
-  --color-well-50: #f1f9f4;
-  --color-well-100: #dcf1e4;
-  --color-well-200: #b9e3ca;
-  --color-well-300: #8dd1a9;
-  --color-well-400: #65b741;
-  --color-well-500: #45a06b;
-  --color-well-600: #2e8b57;
-  --color-well-700: #246e45;
-  --color-well-800: #1c5636;
-  --color-well-900: #14402a;
+  /* Green — Health (primary actions) */
+  --color-well-50: #f0f8f3;
+  --color-well-100: #dcefe3;
+  --color-well-200: #b7dfc6;
+  --color-well-300: #86c7a0;
+  --color-well-400: #52a877;
+  --color-well-500: #2f8f5b;
+  --color-well-600: #237a4b;
+  --color-well-700: #1b663e;
+  --color-well-800: #165233;
+  --color-well-900: #103d26;
 
-  /* Blue — Wealth & Trust */
-  --color-navy-50: #eff6ff;
-  --color-navy-100: #dbeafe;
-  --color-navy-200: #bfdbfe;
-  --color-navy-300: #7fb6f0;
-  --color-navy-400: #4fa0ec;
-  --color-navy-500: #1e88e5;
-  --color-navy-600: #0f66c4;
-  --color-navy-700: #0a4d9d;
-  --color-navy-800: #083c79;
-  --color-navy-900: #062c58;
-  --color-navy-950: #04203f;
+  /* Blue — Wealth & trust (links, info) */
+  --color-navy-50: #eff5fc;
+  --color-navy-100: #dbe8f8;
+  --color-navy-200: #bcd3f1;
+  --color-navy-300: #8db4e5;
+  --color-navy-400: #5b8fd4;
+  --color-navy-500: #366fc0;
+  --color-navy-600: #2558a3;
+  --color-navy-700: #1d4683;
+  --color-navy-800: #193a6b;
+  --color-navy-900: #142c50;
+  --color-navy-950: #0d1b31;
 
-  /* Gold — Happiness */
+  /* Gold — Happiness (ratings, highlights) */
   --color-gold-50: #fef9ec;
   --color-gold-100: #fcf0cd;
   --color-gold-200: #f9e29b;
   --color-gold-300: #f6d269;
-  --color-gold-400: #f4c542;
-  --color-gold-500: #e4ae28;
-  --color-gold-600: #d4a017;
-  --color-gold-700: #a87b12;
-  --color-gold-800: #7c5a0f;
-  --color-gold-900: #553d0b;
+  --color-gold-400: #f0bd3a;
+  --color-gold-500: #e0a622;
+  --color-gold-600: #c48a14;
+  --color-gold-700: #a06d10;
+  --color-gold-800: #7c540f;
+  --color-gold-900: #553a0b;
 
   /* Neutrals */
-  --color-ink: #0e2233;
-  --color-ink-soft: #44576a;
-  --color-cream: #fbfdfb;
+  --color-ink: #16202b;
+  --color-ink-soft: #5a6573;
+  --color-cream: #ffffff;
+  --color-canvas: #f7f8fa;
 
-  --shadow-soft: 0 1px 2px rgb(14 34 51 / 0.04), 0 8px 24px -8px rgb(14 34 51 / 0.1);
-  --shadow-lift: 0 2px 4px rgb(14 34 51 / 0.05), 0 24px 48px -16px rgb(14 34 51 / 0.18);
-  --shadow-glow-green: 0 18px 40px -18px rgb(46 139 87 / 0.55);
-  --shadow-glow-navy: 0 18px 40px -18px rgb(10 77 157 / 0.55);
-  --shadow-glow-gold: 0 18px 40px -18px rgb(212 160 23 / 0.55);
+  /* Shadows are deliberately quiet: borders do most of the separating. */
+  --shadow-soft: 0 1px 2px rgb(16 24 40 / 0.05);
+  --shadow-lift: 0 4px 12px -2px rgb(16 24 40 / 0.1), 0 2px 4px -2px rgb(16 24 40 / 0.06);
+  --shadow-glow-green: 0 1px 2px rgb(16 24 40 / 0.08);
+  --shadow-glow-navy: 0 1px 2px rgb(16 24 40 / 0.08);
+  --shadow-glow-gold: 0 1px 2px rgb(16 24 40 / 0.08);
 
   --animate-float: float 7s ease-in-out infinite;
   --animate-float-slow: float 11s ease-in-out infinite;
@@ -68,21 +77,19 @@
 @keyframes float {
   0%,
   100% {
-    transform: translateY(0) rotate(0deg);
+    transform: translateY(0);
   }
   50% {
-    transform: translateY(-18px) rotate(3deg);
+    transform: translateY(-8px);
   }
 }
 @keyframes drift {
-  0% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(24px, -30px, 0) rotate(180deg);
-  }
-  100% {
-    transform: translate3d(0, 0, 0) rotate(360deg);
+    transform: translate3d(12px, -14px, 0);
   }
 }
 @keyframes shimmer {
@@ -98,10 +105,7 @@
     transform: scale(0.85);
     opacity: 0.7;
   }
-  80% {
-    transform: scale(1.35);
-    opacity: 0;
-  }
+  80%,
   100% {
     transform: scale(1.35);
     opacity: 0;
@@ -118,25 +122,105 @@
 }
 
 /* ==========================================================================
+   shadcn/ui tokens mapped onto the brand
+   ========================================================================== */
+@theme inline {
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #16202b;
+  --card: #ffffff;
+  --card-foreground: #16202b;
+  --popover: #ffffff;
+  --popover-foreground: #16202b;
+  --primary: #1b663e;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f3f5;
+  --secondary-foreground: #16202b;
+  --muted: #f1f3f5;
+  --muted-foreground: #5a6573;
+  --accent: #f0f8f3;
+  --accent-foreground: #165233;
+  --destructive: #c0352b;
+  --border: #e3e6ea;
+  --input: #d5dae0;
+  --ring: #52a877;
+  --chart-1: #237a4b;
+  --chart-2: #2558a3;
+  --chart-3: #e0a622;
+  --chart-4: #86c7a0;
+  --chart-5: #8db4e5;
+  --radius: 0.5rem;
+  --sidebar: #f7f8fa;
+  --sidebar-foreground: #16202b;
+  --sidebar-primary: #1b663e;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f0f8f3;
+  --sidebar-accent-foreground: #165233;
+  --sidebar-border: #e3e6ea;
+  --sidebar-ring: #52a877;
+}
+
+/* ==========================================================================
    Base
    ========================================================================== */
 @layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 7.5rem;
+    scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
-    /* Reveal slides elements in from +/-48px. On a 375px screen with 20px
-       gutters that escapes the viewport and makes the page scroll sideways
-       while sections are still animating. `clip` creates no scroll container
-       (so nothing can pan, and `position: sticky` keeps working); `hidden` is
-       the fallback for browsers without `clip`. */
+    /* Reveal can slide elements in slightly; `clip` stops that from ever
+       creating a sideways scroll while keeping `position: sticky` working. */
     overflow-x: hidden;
     overflow-x: clip;
   }
 
   body {
-    background-color: var(--color-cream);
-    color: var(--color-ink);
+    @apply bg-background text-foreground;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -148,8 +232,9 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.015em;
     color: var(--color-ink);
     text-wrap: balance;
   }
@@ -159,28 +244,13 @@
   }
 
   ::selection {
-    background-color: var(--color-well-200);
+    background-color: var(--color-well-100);
     color: var(--color-well-900);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-navy-600);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-
-  /* Themed scrollbar */
-  ::-webkit-scrollbar {
-    width: 11px;
-    height: 11px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--color-well-50);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, var(--color-well-600), var(--color-navy-700));
-    border-radius: 99px;
-    border: 3px solid var(--color-well-50);
+    outline: 2px solid var(--color-well-500);
+    outline-offset: 2px;
   }
 }
 
@@ -191,138 +261,61 @@
   width: 100%;
   margin-inline: auto;
   max-width: 80rem;
-  padding-inline: 1.25rem;
+  padding-inline: 1rem;
   @media (width >= 40rem) {
-    padding-inline: 2rem;
+    padding-inline: 1.5rem;
   }
   @media (width >= 64rem) {
-    padding-inline: 2.5rem;
+    padding-inline: 2rem;
   }
 }
 
+/* The old gradient-text and gradient-fill helpers now render as solid brand
+   colour, so every page that still uses them drops the "generated" look. */
 @utility text-gradient-brand {
-  background-image: linear-gradient(
-    100deg,
-    var(--color-well-600) 0%,
-    var(--color-well-400) 22%,
-    var(--color-navy-700) 58%,
-    var(--color-gold-600) 92%
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  color: var(--color-well-700);
 }
 
 @utility text-gradient-gold {
-  background-image: linear-gradient(
-    100deg,
-    var(--color-gold-400),
-    var(--color-gold-600) 60%,
-    var(--color-gold-300)
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  color: var(--color-gold-600);
 }
 
 @utility bg-brand-gradient {
-  background-image: linear-gradient(
-    115deg,
-    var(--color-well-600) 0%,
-    var(--color-well-500) 28%,
-    var(--color-navy-700) 68%,
-    var(--color-navy-800) 100%
-  );
+  background-color: var(--color-navy-950);
 }
 
 @utility glass-card {
-  background-color: rgb(255 255 255 / 0.1);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  border: 1px solid rgb(255 255 255 / 0.22);
+  background-color: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.16);
 }
 
 @utility surface-card {
   background-color: #fff;
-  border: 1px solid rgb(14 34 51 / 0.07);
-  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border);
 }
 
-/* Grain overlay for premium depth */
+/* Kept as a no-op so existing markup still compiles. */
 @utility grain {
   position: relative;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.5;
-    mix-blend-mode: soft-light;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.38'/%3E%3C/svg%3E");
-  }
 }
 
-/* Animated gradient border that reveals on hover */
 @utility ring-brand-hover {
-  position: relative;
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(
-      135deg,
-      var(--color-well-400),
-      var(--color-navy-500),
-      var(--color-gold-400)
-    );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-  }
-  &:hover::before {
-    opacity: 1;
+  transition: border-color 0.2s ease;
+  &:hover {
+    border-color: var(--color-well-300);
   }
 }
 
-/* --------------------------------------------------------------------------
-   Decorative scatter (AnimatedBackground, CTA sparks)
-
-   Randomised values are passed as CSS custom properties, never as raw inline
-   width/transform/animation. The browser re-serialises inline numbers and
-   expands the `animation` shorthand into longhands, which React reads back as
-   a hydration mismatch; custom properties are stored verbatim, so server and
-   client markup agree exactly.
-   -------------------------------------------------------------------------- */
-.wf-leaf {
-  width: var(--wf-size);
-  height: var(--wf-size);
-  transform: rotate(var(--wf-rot));
-  animation: float var(--wf-dur) ease-in-out var(--wf-delay) infinite;
-}
-
-.wf-particle {
-  width: var(--wf-size);
-  height: var(--wf-size);
-  animation: drift var(--wf-dur) linear var(--wf-delay) infinite;
-}
-
+/* Legacy decorative scatter (no longer rendered site-wide). */
+.wf-leaf,
+.wf-particle,
 .wf-spark {
   width: var(--wf-size);
   height: var(--wf-size);
-  animation: float var(--wf-dur) ease-in-out var(--wf-delay) infinite;
 }
 
 /* ==========================================================================
-   Accessibility — honour reduced motion everywhere
+   Accessibility: honour reduced motion everywhere
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html {

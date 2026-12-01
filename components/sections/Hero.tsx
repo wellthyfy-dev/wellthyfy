@@ -25,7 +25,7 @@ function CommunityBadge({ className = "" }: { className?: string }) {
   return (
     <Link
       href="/contact"
-      className={`group inline-flex items-center gap-3 rounded-full border border-white/70 bg-white/80 py-2 pl-2 pr-4 shadow-soft backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-lift ${className}`}
+      className={`group inline-flex items-center gap-3 rounded-full border border-white/70 bg-white/80 py-2 pl-2 pr-4 shadow-soft backdrop-blur-md transition-all duration-300 hover:bg-white hover:shadow-lift ${className}`}
     >
       <span className="flex -space-x-2.5">
         {(
@@ -142,7 +142,7 @@ export default function Hero() {
             transition={{ duration: 0.6, ease: EASE }}
             className="inline-flex items-center gap-2.5 rounded-full border border-well-200 bg-white/80 py-1.5 pl-1.5 pr-4 shadow-sm backdrop-blur-sm"
           >
-            <span className="rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+            <span className="rounded-full bg-well-700 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
               Puducherry
             </span>
             <span className="text-xs font-medium text-ink-soft">
@@ -161,15 +161,15 @@ export default function Hero() {
               Wellthyfy Lifestyle Ventures
             </span>
             Empowering{" "}
-            <span className="bg-gradient-to-r from-well-600 to-well-400 bg-clip-text text-transparent">
+            <span className="bg-well-700 bg-clip-text text-transparent">
               Wellness
             </span>
             ,{" "}
-            <span className="bg-gradient-to-r from-navy-700 to-navy-500 bg-clip-text text-transparent">
+            <span className="bg-navy-800 bg-clip-text text-transparent">
 Wealthiness            </span>{" "}
             &amp;{" "}
             <span className="relative inline-block">
-              <span className="bg-gradient-to-r from-gold-600 to-gold-400 bg-clip-text text-transparent">
+              <span className="bg-gold-500 bg-clip-text text-transparent">
                 Happiness
               </span>
               <motion.svg
@@ -220,14 +220,14 @@ Wealthiness            </span>{" "}
           >
             <a
               href="#courses"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-well-600 via-well-500 to-navy-700 px-8 py-4 text-base font-semibold text-white shadow-glow-green transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-well-700 px-8 py-4 text-base font-semibold text-white shadow-glow-green transition-all duration-300 hover:shadow-lift sm:w-auto"
             >
               Explore Courses
               <ArrowRight className="size-4.5 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
             <Link
               href="/contact"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-navy-200 bg-white/85 px-8 py-4 text-base font-semibold text-navy-800 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-navy-300 hover:bg-white hover:shadow-soft sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-navy-200 bg-white/85 px-8 py-4 text-base font-semibold text-navy-800 backdrop-blur-sm transition-all duration-300 hover:border-navy-300 hover:bg-white hover:shadow-soft sm:w-auto"
             >
               Join Community
               <Users className="size-4.5 transition-transform duration-300 group-hover:scale-110" />

@@ -206,7 +206,7 @@ export default async function StudentDashboard({
       action={
         <Link
           href="/courses"
-          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-5 py-2.5 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift"
+          className="inline-flex items-center gap-2 rounded-full bg-well-700 px-5 py-2.5 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:shadow-lift"
         >
           <BookOpen className="size-4" strokeWidth={2.4} />
           Browse courses
@@ -226,9 +226,9 @@ export default async function StudentDashboard({
             {learning.map((c) => (
               <li
                 key={c.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-navy-900/7 bg-white/90 shadow-soft backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift"
+                className="flex flex-col overflow-hidden rounded-2xl border border-navy-900/7 bg-white/90 shadow-soft backdrop-blur-sm transition-all duration-300 hover:shadow-lift"
               >
-                <div className="relative aspect-[16/8] bg-gradient-to-br from-well-500 via-navy-600 to-navy-800">
+                <div className="relative aspect-[16/8] bg-well-700">
                   {c.cover_url && (
                     // eslint-disable-next-line @next/next/no-img-element -- storage URL
                     <img src={c.cover_url} alt="" className="absolute inset-0 size-full object-cover" />
@@ -244,7 +244,7 @@ export default async function StudentDashboard({
                   <div className="mt-4">
                     <div className="h-2 overflow-hidden rounded-full bg-navy-900/8">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-well-500 to-navy-600"
+                        className="h-full rounded-full bg-well-700"
                         style={{ width: `${c.pct}%` }}
                       />
                     </div>
@@ -255,7 +255,7 @@ export default async function StudentDashboard({
                   <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
                     <Link
                       href={`/learn/${c.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-4 py-2 text-xs font-semibold text-white shadow-glow-green transition-transform hover:-translate-y-0.5"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-well-700 px-4 py-2 text-xs font-semibold text-white shadow-glow-green transition-transform"
                     >
                       <PlayCircle className="size-3.5" />
                       {c.done === 0 ? "Start course" : c.pct === 100 ? "Review course" : "Continue"}
@@ -365,7 +365,7 @@ export default async function StudentDashboard({
                   className="group rounded-2xl border border-navy-900/7 bg-white/85 shadow-soft backdrop-blur-sm"
                 >
                   <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3 p-5 sm:p-6">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-well-400 to-navy-700 text-white">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-well-700 text-white">
                       {isOnline(b.mode) ? <Video className="size-5" /> : <MapPin className="size-5" />}
                     </span>
                     <span className="min-w-0 flex-1">
@@ -446,9 +446,9 @@ export default async function StudentDashboard({
                         href={recordings.get(s.id)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-center gap-3 rounded-2xl border border-navy-900/7 bg-white/85 p-4 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-well-300 hover:shadow-lift"
+                        className="group flex items-center gap-3 rounded-2xl border border-navy-900/7 bg-white/85 p-4 shadow-soft transition-all duration-300 hover:border-well-300 hover:shadow-lift"
                       >
-                        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-well-500 to-navy-700 text-white">
+                        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-well-700 text-white">
                           <PlayCircle className="size-5" />
                         </span>
                         <span className="min-w-0">
@@ -495,7 +495,7 @@ export default async function StudentDashboard({
               cta={
                 <Link
                   href="/courses"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 rounded-full bg-well-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform"
                 >
                   <BookOpen className="size-4" strokeWidth={2.4} />
                   Browse courses

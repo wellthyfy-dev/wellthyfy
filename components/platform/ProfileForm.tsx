@@ -264,7 +264,7 @@ export default function ProfileForm({
         <button
           type="submit"
           disabled={busy}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-well-600 via-well-500 to-navy-700 px-7 py-4 text-base font-semibold text-white shadow-glow-green transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift disabled:translate-y-0 disabled:opacity-70"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-well-700 px-7 py-4 text-base font-semibold text-white shadow-glow-green transition-all duration-300 hover:shadow-lift disabled:translate-y-0 disabled:opacity-70"
         >
           {busy ? (
             <>

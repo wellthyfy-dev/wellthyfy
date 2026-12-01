@@ -64,7 +64,7 @@ export default async function CourseBatchesPage({
   const modes = modesForCourse(course.mode);
 
   return (
-    <div className="relative pb-24 pt-28 md:pt-36">
+    <div className="relative pb-20 pt-8 md:pt-10">
       <div className="container-page">
         <div className="mx-auto max-w-4xl">
           <Link
@@ -115,7 +115,7 @@ export default async function CourseBatchesPage({
                   <li key={b.id}>
                     <Link
                       href={`/dashboard/faculty/batches/${b.id}`}
-                      className="group flex flex-wrap items-center gap-5 rounded-2xl border border-navy-900/7 bg-white/85 p-5 shadow-soft backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-well-300 hover:shadow-lift sm:p-6"
+                      className="group flex flex-wrap items-center gap-5 rounded-2xl border border-navy-900/7 bg-white/85 p-5 shadow-soft backdrop-blur-sm transition-all duration-300 hover:border-well-300 hover:shadow-lift sm:p-6"
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">

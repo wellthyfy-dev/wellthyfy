@@ -59,7 +59,7 @@ export function AuthShell({
         </Link>
 
         <div className="overflow-hidden rounded-3xl border border-navy-900/7 bg-white/90 shadow-lift backdrop-blur-md">
-          <div className="h-1 w-full bg-gradient-to-r from-well-600 via-navy-700 to-gold-500" />
+          <div className="h-1 w-full bg-well-700" />
 
           <div className="p-7 sm:p-9">
             <Logo variant="header" />

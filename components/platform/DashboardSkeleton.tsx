@@ -62,7 +62,7 @@ export function DashboardSkeleton({
   if (!withHeader) return body;
 
   return (
-    <div className="relative pb-24 pt-28 md:pt-36">
+    <div className="relative pb-20 pt-8 md:pt-10">
       <div className="container-page">
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div className="min-w-0 flex-1">

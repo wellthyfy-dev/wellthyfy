@@ -249,7 +249,7 @@ export default function Services() {
                     </ul>
                     <Link
                       href={`/services#${serviceSlug(service.title)}`}
-                      className="group mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift"
+                      className="group mt-8 inline-flex items-center gap-2 rounded-full bg-well-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:shadow-lift"
                     >
                       Learn more
                       <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -264,7 +264,7 @@ export default function Services() {
         <div className="mt-12 text-center">
           <Link
             href="/services"
-            className="group inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white/85 px-7 py-3.5 text-sm font-semibold text-navy-800 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-navy-300 hover:shadow-soft"
+            className="group inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white/85 px-7 py-3.5 text-sm font-semibold text-navy-800 backdrop-blur-sm transition-all duration-300 hover:border-navy-300 hover:shadow-soft"
           >
             View all services in detail
             <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />

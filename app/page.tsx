@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import OrganizationJsonLd from "@/components/seo/OrganizationJsonLd";
-import About from "@/components/sections/About";
-import Courses from "@/components/sections/Courses";
-import CTABanner from "@/components/sections/CTABanner";
-import Hero from "@/components/sections/Hero";
-import LiveCourses from "@/components/sections/LiveCourses";
-import Services from "@/components/sections/Services";
+import CourseShelf from "@/components/home/CourseShelf";
+import HomeHero from "@/components/home/HomeHero";
+import HowItWorks from "@/components/home/HowItWorks";
+import TeachBand from "@/components/home/TeachBand";
+import TopicGrid from "@/components/home/TopicGrid";
+import ValueStrip from "@/components/home/ValueStrip";
 import Testimonials from "@/components/sections/Testimonials";
-import WhoCanJoin from "@/components/sections/WhoCanJoin";
+import OrganizationJsonLd from "@/components/seo/OrganizationJsonLd";
+import type { Course } from "@/lib/platform";
 import { pageMetadata } from "@/lib/seo";
+import { listPublishedCourses } from "@/lib/supabase/public";
 
 /** Re-check published courses every 5 min, so changes made directly in the DB still appear. */
 export const revalidate = 300;
@@ -21,19 +22,19 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
-export default function HomePage() {
+export default async function HomePage() {
+  const courses = (await listPublishedCourses(8)) as Course[];
+
   return (
     <>
       <OrganizationJsonLd />
-      <Hero />
-      {/* Short previews; each links to its full page */}
-      <About variant="teaser" />
-      <Services />
-      <Courses />
-      <LiveCourses />
-      <WhoCanJoin />
+      <HomeHero />
+      <ValueStrip />
+      {courses.length > 0 && <CourseShelf courses={courses} />}
+      <TopicGrid />
+      <HowItWorks />
       <Testimonials />
-      <CTABanner />
+      <TeachBand />
     </>
   );
 }

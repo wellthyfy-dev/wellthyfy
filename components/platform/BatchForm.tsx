@@ -263,7 +263,7 @@ export default function BatchForm({
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex items-center justify-center gap-2 justify-self-start rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
+        className="inline-flex items-center justify-center gap-2 justify-self-start rounded-full bg-well-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 disabled:translate-y-0 disabled:opacity-70"
       >
         {pending ? <Loader2 className="size-4 animate-spin" /> : <CalendarPlus className="size-4" />}
         {pending ? "Creating…" : "Create batch"}

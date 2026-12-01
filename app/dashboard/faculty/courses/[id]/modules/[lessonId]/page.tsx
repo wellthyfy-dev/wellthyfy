@@ -41,7 +41,7 @@ export default async function EditModulePage({
   if (!lesson) notFound();
 
   return (
-    <div className="relative pb-24 pt-28 md:pt-36">
+    <div className="relative pb-20 pt-8 md:pt-10">
       <div className="container-page">
         <div className="mx-auto max-w-4xl">
           <Link

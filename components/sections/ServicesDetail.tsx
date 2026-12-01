@@ -91,7 +91,7 @@ export default function ServicesDetail() {
                     {service.points.map((point) => (
                       <li
                         key={point}
-                        className="flex items-center gap-3 rounded-xl border border-navy-900/7 bg-white/80 px-4 py-3 text-[0.95rem] font-medium text-ink shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft"
+                        className="flex items-center gap-3 rounded-xl border border-navy-900/7 bg-white/80 px-4 py-3 text-[0.95rem] font-medium text-ink shadow-sm transition-all duration-300 hover:shadow-soft"
                       >
                         <span className={cn("grid size-6 shrink-0 place-items-center rounded-full text-white", a.iconTile)}>
                           <Check className="size-3.5" strokeWidth={3} />
@@ -104,7 +104,7 @@ export default function ServicesDetail() {
                   <div className="mt-8 flex flex-wrap gap-3">
                     <Link
                       href="/contact"
-                      className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift"
+                      className="group inline-flex items-center gap-2 rounded-full bg-well-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:shadow-lift"
                     >
                       Enquire now
                       <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -112,7 +112,7 @@ export default function ServicesDetail() {
                     {next && (
                       <Link
                         href={next.href}
-                        className="inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white/85 px-6 py-3 text-sm font-semibold text-navy-800 transition-all duration-300 hover:-translate-y-0.5 hover:border-navy-300 hover:shadow-soft"
+                        className="inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white/85 px-6 py-3 text-sm font-semibold text-navy-800 transition-all duration-300 hover:border-navy-300 hover:shadow-soft"
                       >
                         {next.label}
                       </Link>

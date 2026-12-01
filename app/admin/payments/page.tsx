@@ -80,7 +80,7 @@ function OrdersTable({
                       <input type="hidden" name="status" value="verified" />
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-well-600 to-well-700 px-3.5 py-1.5 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-well-700 px-3.5 py-1.5 text-xs font-semibold text-white transition-transform"
                       >
                         <BadgeCheck className="size-3.5" strokeWidth={2.4} />
                         Verify

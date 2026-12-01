@@ -77,7 +77,7 @@ export default function MissionVision() {
             {values.map((v, i) => (
               <li
                 key={v.word}
-                className="group relative flex flex-col items-center gap-3 rounded-3xl border border-navy-900/7 bg-white/80 px-4 py-7 text-center shadow-soft backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-lift"
+                className="group relative flex flex-col items-center gap-3 rounded-3xl border border-navy-900/7 bg-white/80 px-4 py-7 text-center shadow-soft backdrop-blur-sm transition-all duration-500 hover:shadow-lift"
               >
                 <span
                   className={cn(

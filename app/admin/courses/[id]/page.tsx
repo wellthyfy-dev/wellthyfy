@@ -259,7 +259,7 @@ export default async function AdminCourseDetail({
         </div>
 
         {/* Decision rail */}
-        <aside className="grid content-start gap-5 lg:sticky lg:top-28 lg:self-start">
+        <aside className="grid content-start gap-5 lg:sticky lg:top-24 lg:self-start">
           {c.status === "pending_review" && <CourseReviewPanel courseId={c.id} />}
 
           {c.status === "published" && (
@@ -274,7 +274,7 @@ export default async function AdminCourseDetail({
               <div className="mt-5 grid gap-2.5">
                 <Link
                   href={`/courses/${c.slug}`}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-5 py-2.5 text-sm font-semibold text-white"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-well-700 px-5 py-2.5 text-sm font-semibold text-white"
                 >
                   View live course
                   <ExternalLink className="size-3.5" />

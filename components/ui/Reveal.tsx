@@ -6,10 +6,11 @@ import type { ReactNode } from "react";
 type Direction = "up" | "down" | "left" | "right" | "none";
 
 const offsets: Record<Direction, { x: number; y: number }> = {
-  up: { x: 0, y: 36 },
-  down: { x: 0, y: -36 },
-  left: { x: 48, y: 0 },
-  right: { x: -48, y: 0 },
+  // Small, vertical-only movement: content settles in rather than flying in.
+  up: { x: 0, y: 12 },
+  down: { x: 0, y: -12 },
+  left: { x: 0, y: 12 },
+  right: { x: 0, y: 12 },
   none: { x: 0, y: 0 },
 };
 
@@ -50,12 +51,12 @@ export function Reveal({
 
 const containerVariants: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.11, delayChildren: 0.05 } },
+  show: { transition: { staggerChildren: 0.05, delayChildren: 0 } },
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 34, scale: 0.97 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.65, ease: EASE } },
+  hidden: { opacity: 0, y: 10 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE } },
 };
 
 /** Wraps a grid/list so children animate in sequence. */

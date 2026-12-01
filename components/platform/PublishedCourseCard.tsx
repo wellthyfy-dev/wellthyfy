@@ -1,99 +1,64 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Layers, User } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
-import { accentStyles, cn } from "@/lib/accents";
 import { CATEGORY_META, MODE_LABELS, formatINR, type Course } from "@/lib/platform";
+import { cn } from "@/lib/utils";
 
+/** Plain brand tint for courses without a cover image. */
+const FALLBACK: Record<string, string> = {
+  green: "bg-well-50 text-well-700",
+  navy: "bg-navy-50 text-navy-700",
+  gold: "bg-gold-50 text-gold-700",
+};
+
+/** Catalogue card: image, title, teacher, format and price. The whole card is the link. */
 export function PublishedCourseCard({ course }: { course: Course }) {
   const meta = CATEGORY_META[course.category];
-  const a = accentStyles[meta.accent];
 
   return (
-    <Link
-      href={`/courses/${course.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-navy-900/8 bg-white shadow-soft transition-all duration-500 hover:-translate-y-2 hover:shadow-lift"
-    >
-      <div
-        className={cn(
-          "relative overflow-hidden",
-          course.cover_url ? "h-40" : cn("px-6 py-5", a.iconTile),
-        )}
-      >
+    <Link href={`/courses/${course.slug}`} className="group flex h-full flex-col">
+      <div className="relative aspect-video overflow-hidden rounded-lg border border-border bg-canvas">
         {course.cover_url ? (
-          <>
-            <Image
-              src={course.cover_url}
-              alt=""
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            {/* Keeps the chips legible over any photo */}
-            <div
-              className="absolute inset-0 bg-gradient-to-b from-navy-950/55 via-navy-950/10 to-transparent"
-              aria-hidden="true"
-            />
-          </>
+          <Image
+            src={course.cover_url}
+            alt=""
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="object-cover transition-opacity group-hover:opacity-90"
+          />
         ) : (
           <div
-            className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_1px_1px,#fff_1px,transparent_0)] [background-size:14px_14px]"
-            aria-hidden="true"
-          />
+            className={cn(
+              "flex size-full flex-col items-center justify-center gap-2 p-4 text-center",
+              FALLBACK[meta.accent],
+            )}
+          >
+            <Icon name={meta.icon} className="size-8" />
+            <span className="text-xs font-semibold uppercase tracking-wide">{meta.label}</span>
+          </div>
         )}
-
-        <div
-          className={cn(
-            "relative flex items-center justify-between gap-3",
-            course.cover_url && "px-5 py-4",
-          )}
-        >
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-white/90 drop-shadow">
-            <Icon name={meta.icon} className="size-3.5" />
-            {meta.label}
-          </span>
-          <span className="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
-            {course.subcategory}
-          </span>
-        </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-lg font-semibold leading-snug">{course.title}</h3>
-        {course.summary && (
-          <p className="mt-2 text-sm leading-relaxed text-ink-soft">{course.summary}</p>
+      <div className="flex flex-1 flex-col pt-3">
+        <h3 className="line-clamp-2 text-base font-bold leading-snug text-ink group-hover:text-well-700">
+          {course.title}
+        </h3>
+        {course.faculty_name && (
+          <p className="mt-1 truncate text-xs text-ink-soft">{course.faculty_name}</p>
         )}
-
-        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-ink-soft">
-          <li className="inline-flex items-center gap-1.5">
-            <Layers className="size-3.5" strokeWidth={2.2} />
-            {MODE_LABELS[course.mode]}
-          </li>
-          {course.faculty_name && (
-            <li className="inline-flex items-center gap-1.5">
-              <User className="size-3.5" strokeWidth={2.2} />
-              {course.faculty_name}
-            </li>
-          )}
-        </ul>
-
-        <div className="mt-auto flex items-center justify-between gap-3 pt-6">
-          <span className="font-display text-xl font-semibold text-ink">
+        <p className="mt-1 text-xs text-ink-soft">
+          {MODE_LABELS[course.mode]}
+          {course.duration && <> · {course.duration}</>}
+        </p>
+        <div className="mt-2 flex items-center gap-2">
+          <span className="text-base font-bold text-ink">
             {course.price_inr === 0 ? "Free" : formatINR(course.price_inr)}
           </span>
-          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800 transition-colors group-hover:text-well-700">
-            View
-            <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+          <span className="rounded-sm bg-well-50 px-1.5 py-0.5 text-[11px] font-semibold text-well-800">
+            {course.subcategory || meta.label}
           </span>
         </div>
       </div>
-
-      <span
-        className={cn(
-          "h-1 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100",
-          a.bar,
-        )}
-      />
     </Link>
   );
 }

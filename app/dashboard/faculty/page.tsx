@@ -71,7 +71,7 @@ export default async function FacultyDashboard() {
       action={
         <Link
           href="/dashboard/faculty/courses/new"
-          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-5 py-2.5 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift"
+          className="inline-flex items-center gap-2 rounded-full bg-well-700 px-5 py-2.5 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:shadow-lift"
         >
           <Plus className="size-4" strokeWidth={2.6} />
           Create course
@@ -100,7 +100,7 @@ export default async function FacultyDashboard() {
               cta={
                 <Link
                   href="/dashboard/faculty/courses/new"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 rounded-full bg-well-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform"
                 >
                   <Plus className="size-4" strokeWidth={2.6} />
                   Create course
@@ -192,7 +192,7 @@ export default async function FacultyDashboard() {
                       )}
                       <Link
                         href={`/dashboard/faculty/courses/${course.id}/modules`}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-navy-300 bg-navy-50 px-4 py-2 text-xs font-semibold text-navy-800 transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy-100"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-navy-300 bg-navy-50 px-4 py-2 text-xs font-semibold text-navy-800 transition-all duration-300 hover:bg-navy-100"
                       >
                         <Layers className="size-3.5" strokeWidth={2.4} />
                         Modules
@@ -200,7 +200,7 @@ export default async function FacultyDashboard() {
                       {course.mode !== "recorded" && (
                         <Link
                           href={`/dashboard/faculty/courses/${course.id}/batches`}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-well-300 bg-well-50 px-4 py-2 text-xs font-semibold text-well-800 transition-all duration-300 hover:-translate-y-0.5 hover:bg-well-100"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-well-300 bg-well-50 px-4 py-2 text-xs font-semibold text-well-800 transition-all duration-300 hover:bg-well-100"
                         >
                           <CalendarDays className="size-3.5" strokeWidth={2.4} />
                           Batches &amp; classes
@@ -208,7 +208,7 @@ export default async function FacultyDashboard() {
                       )}
                       <Link
                         href={`/dashboard/faculty/courses/${course.id}/edit`}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-navy-200 bg-white px-4 py-2 text-xs font-semibold text-navy-800 transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy-50"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-navy-200 bg-white px-4 py-2 text-xs font-semibold text-navy-800 transition-all duration-300 hover:bg-navy-50"
                       >
                         <Pencil className="size-3.5" strokeWidth={2.4} />
                         Edit
@@ -220,7 +220,7 @@ export default async function FacultyDashboard() {
                             <input type="hidden" name="status" value="draft" />
                             <button
                               type="submit"
-                              className="inline-flex items-center gap-1.5 rounded-full border border-navy-200 bg-white px-4 py-2 text-xs font-semibold text-navy-800 transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy-50"
+                              className="inline-flex items-center gap-1.5 rounded-full border border-navy-200 bg-white px-4 py-2 text-xs font-semibold text-navy-800 transition-all duration-300 hover:bg-navy-50"
                             >
                               {live ? (
                                 <>
@@ -240,7 +240,7 @@ export default async function FacultyDashboard() {
                             <input type="hidden" name="status" value="pending_review" />
                             <button
                               type="submit"
-                              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-4 py-2 text-xs font-semibold text-white shadow-glow-green transition-all duration-300 hover:-translate-y-0.5"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-well-700 px-4 py-2 text-xs font-semibold text-white shadow-glow-green transition-all duration-300"
                             >
                               <Send className="size-3.5" strokeWidth={2.4} />
                               Submit for review

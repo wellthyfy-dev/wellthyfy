@@ -1,155 +1,123 @@
-import { ArrowUpRight, Globe, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
-import { Logo } from "@/components/ui/Logo";
 import SocialLinks from "./SocialLinks";
-import { navLinks, siteConfig } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
+
+const COLUMNS: { title: string; links: { label: string; href: string; nofollow?: boolean }[] }[] = [
+  {
+    title: "Learn",
+    links: [
+      { label: "All courses", href: "/courses" },
+      { label: "Wellness", href: "/courses#wellness" },
+      { label: "Wealth", href: "/courses#wealth" },
+      { label: "Happiness", href: "/courses#happiness" },
+      { label: "Career skills", href: "/courses#professional" },
+    ],
+  },
+  {
+    title: "Wellthyfy",
+    links: [
+      { label: "About us", href: "/about" },
+      { label: "Services", href: "/services" },
+      { label: "Contact", href: "/contact" },
+      { label: "Teach on Wellthyfy", href: "/become-a-faculty" },
+    ],
+  },
+  {
+    title: "Account",
+    links: [
+      { label: "Student log in", href: "/student" },
+      { label: "Create an account", href: "/signup?role=student" },
+      { label: "Faculty log in", href: "/faculty" },
+      { label: "Admin", href: "/admin", nofollow: true },
+    ],
+  },
+];
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-well-100 bg-white/70 backdrop-blur-sm">
-      {/* Top accent line */}
-      <div className="h-1 w-full bg-gradient-to-r from-well-600 via-navy-700 to-gold-500" />
-
-      <div className="container-page py-16 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1.2fr] lg:gap-10">
+    <footer className="bg-ink text-white">
+      <div className="container-page py-14 lg:py-16">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.4fr]">
           {/* Brand */}
-          <div>
-            <Logo variant="footer" />
-            <p className="mt-5 max-w-sm font-display text-lg font-medium text-navy-800">
-              {siteConfig.tagline}
+          <div className="sm:col-span-2 lg:col-span-1">
+            <Link href="/" className="inline-block leading-tight">
+              <span className="block text-xl font-bold tracking-tight">Wellthyfy</span>
+              <span className="block text-[11px] font-medium uppercase tracking-[0.2em] text-white/55">
+                Lifestyle Ventures
+              </span>
+            </Link>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">
+              Practical courses in health, money and personal growth, taught by people who do the
+              work. Online, recorded and in person in Puducherry.
             </p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-soft">
-              A holistic lifestyle company helping individuals, families and communities grow in
-              health, wealth and happiness — together.
-            </p>
-
-            <div className="mt-7">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-navy-700/70">
-                Follow us
-              </p>
+            <div className="mt-5">
               <SocialLinks />
             </div>
           </div>
 
-          {/* Links */}
-          <nav aria-label="Footer">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-navy-700/70">
-              Explore
-            </p>
-            <ul className="mt-4 space-y-1">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="group inline-flex items-center gap-1.5 py-1.5 text-[0.95rem] text-ink-soft transition-colors hover:text-well-700"
-                  >
-                    <span className="h-px w-0 bg-well-600 transition-all duration-300 group-hover:w-4" />
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <Link
-                  href="/become-a-faculty"
-                  className="group inline-flex items-center gap-1.5 py-1.5 text-[0.95rem] font-medium text-navy-800 transition-colors hover:text-well-700"
-                >
-                  <span className="h-px w-0 bg-well-600 transition-all duration-300 group-hover:w-4" />
-                  Become a Faculty
-                </Link>
-              </li>
-            </ul>
-          </nav>
+          {COLUMNS.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <p className="text-sm font-semibold">{col.title}</p>
+              <ul className="mt-4 space-y-2.5">
+                {col.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      rel={link.nofollow ? "nofollow" : undefined}
+                      className="text-sm text-white/65 transition-colors hover:text-white hover:underline"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
 
           {/* Contact */}
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-navy-700/70">
-              Get in touch
-            </p>
-            <ul className="mt-4 space-y-4 text-[0.95rem]">
+            <p className="text-sm font-semibold">Contact</p>
+            <ul className="mt-4 space-y-3 text-sm text-white/65">
               <li>
-                <a
-                  href={siteConfig.phoneHref}
-                  className="group flex items-start gap-3 text-ink-soft transition-colors hover:text-well-700"
-                >
-                  <Phone className="mt-0.5 size-4.5 shrink-0 text-well-600" strokeWidth={2} />
+                <a href={siteConfig.phoneHref} className="flex items-start gap-2.5 hover:text-white">
+                  <Phone className="mt-0.5 size-4 shrink-0" />
                   {siteConfig.phone}
                 </a>
               </li>
               <li>
-                <a
-                  href={siteConfig.emailHref}
-                  className="group flex items-start gap-3 text-ink-soft transition-colors hover:text-well-700"
-                >
-                  <Mail className="mt-0.5 size-4.5 shrink-0 text-navy-600" strokeWidth={2} />
+                <a href={siteConfig.emailHref} className="flex items-start gap-2.5 hover:text-white">
+                  <Mail className="mt-0.5 size-4 shrink-0" />
                   {siteConfig.email}
                 </a>
               </li>
-              <li>
-                <a
-                  href={siteConfig.url}
-                  className="group flex items-start gap-3 text-ink-soft transition-colors hover:text-well-700"
-                >
-                  <Globe className="mt-0.5 size-4.5 shrink-0 text-gold-600" strokeWidth={2} />
-                  {siteConfig.website}
-                  <ArrowUpRight className="size-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
-                </a>
-              </li>
-              <li className="flex items-start gap-3 text-ink-soft">
-                <MapPin className="mt-0.5 size-4.5 shrink-0 text-well-600" strokeWidth={2} />
-                <address className="not-italic leading-relaxed">
-                  {siteConfig.address.line1}
-                  <br />
-                  {siteConfig.address.line2}
-                  <br />
-                  {siteConfig.address.line3}
-                </address>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 size-4 shrink-0" />
+                <address className="not-italic leading-relaxed">{siteConfig.address.full}</address>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-navy-900/8 pt-7 text-sm text-ink-soft sm:flex-row">
-          <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center sm:justify-start sm:text-left">
-            <span>
-              © {year} {siteConfig.legalName} All rights reserved.
-            </span>
-            <span className="hidden text-navy-900/25 sm:inline" aria-hidden="true">
-              ·
-            </span>
-            <Link
-              href="/privacy-policy"
-              className="font-medium text-navy-800 underline decoration-well-400 decoration-2 underline-offset-4 transition-colors hover:text-well-700"
-            >
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {year} {siteConfig.legalName} All rights reserved.
+          </p>
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <Link href="/privacy-policy" className="hover:text-white hover:underline">
               Privacy Policy
             </Link>
-            <span className="text-navy-900/25" aria-hidden="true">
-              ·
-            </span>
-            <Link
-              href="/admin"
-              rel="nofollow"
-              className="text-ink-soft/70 transition-colors hover:text-navy-800"
-            >
-              Admin
-            </Link>
-          </p>
-          <p className="flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-well-500" aria-hidden="true" />
             <span>
               Made by{" "}
               <a
                 href="https://rooban.info"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/rvn inline-flex items-center gap-0.5 font-semibold text-navy-800 underline decoration-gold-400 decoration-2 underline-offset-4 transition-colors hover:text-well-700"
+                className="hover:text-white hover:underline"
               >
                 RVN
-                <ArrowUpRight
-                  className="size-3.5 transition-transform duration-300 group-hover/rvn:-translate-y-0.5 group-hover/rvn:translate-x-0.5"
-                  strokeWidth={2.4}
-                />
               </a>{" "}
               in Puducherry, India
             </span>

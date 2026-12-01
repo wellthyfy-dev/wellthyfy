@@ -179,7 +179,7 @@ export default function BecomeFacultyPage() {
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }} />
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden pb-20 pt-32 md:pt-44 lg:pb-28">
+      <section className="relative overflow-hidden pb-16 pt-12 md:pt-16 lg:pb-24">
         <div className="container-page">
           <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
             <Reveal>
@@ -211,14 +211,14 @@ export default function BecomeFacultyPage() {
               <div className="mt-10 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
                 <Link
                   href="/become-a-faculty/apply"
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-well-600 via-well-500 to-navy-700 px-8 py-4 text-base font-semibold text-white shadow-glow-green transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift sm:w-auto"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-well-700 px-8 py-4 text-base font-semibold text-white shadow-glow-green transition-all duration-300 hover:shadow-lift sm:w-auto"
                 >
                   Apply to become faculty
                   <ArrowRight className="size-4.5 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
                 <a
                   href="#how-it-works"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-navy-200 bg-white/80 px-8 py-4 text-base font-semibold text-navy-800 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-navy-300 hover:bg-white hover:shadow-soft sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-navy-200 bg-white/80 px-8 py-4 text-base font-semibold text-navy-800 backdrop-blur-sm transition-all duration-300 hover:border-navy-300 hover:bg-white hover:shadow-soft sm:w-auto"
                 >
                   See how it works
                   <ChevronDown className="size-4.5" />
@@ -263,7 +263,7 @@ export default function BecomeFacultyPage() {
           <StaggerGroup className="mt-14 grid gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
             {advantages.map((item) => (
               <StaggerItem key={item.title} className="h-full">
-                <article className="group h-full rounded-3xl border border-navy-900/7 bg-white/90 p-7 shadow-soft backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-lift">
+                <article className="group h-full rounded-3xl border border-navy-900/7 bg-white/90 p-7 shadow-soft backdrop-blur-sm transition-all duration-500 hover:shadow-lift">
                   <span
                     className={`grid size-14 place-items-center rounded-2xl bg-gradient-to-br ${item.tile} text-white transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6`}
                   >
@@ -278,7 +278,7 @@ export default function BecomeFacultyPage() {
 
           <Reveal>
             <div className="mx-auto mt-10 flex max-w-3xl flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-gold-300 bg-gold-50/80 px-6 py-6 text-center sm:flex-row sm:gap-5 sm:text-left">
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-white shadow-glow-gold">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gold-500 text-white shadow-glow-gold">
                 <BadgeCheck className="size-6" strokeWidth={2} />
               </span>
               <p className="text-base text-ink-soft">
@@ -311,13 +311,13 @@ export default function BecomeFacultyPage() {
           <StaggerGroup className="relative mt-14 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-5 lg:gap-5">
             {/* connector behind the cards on desktop */}
             <div
-              className="pointer-events-none absolute left-[10%] right-[10%] top-14 hidden h-px bg-gradient-to-r from-well-400 via-navy-500 to-gold-500 lg:block"
+              className="pointer-events-none absolute left-[10%] right-[10%] top-14 hidden h-px bg-well-700 lg:block"
               aria-hidden="true"
             />
 
             {steps.map((step) => (
               <StaggerItem key={step.n} className="h-full">
-                <article className="group relative h-full rounded-3xl border border-navy-900/7 bg-white/90 p-6 shadow-soft backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-lift">
+                <article className="group relative h-full rounded-3xl border border-navy-900/7 bg-white/90 p-6 shadow-soft backdrop-blur-sm transition-all duration-500 hover:shadow-lift">
                   <div className="flex items-start justify-between">
                     <span
                       className={`relative z-10 grid size-14 place-items-center rounded-2xl bg-gradient-to-br ${step.tile} ${step.glow} text-white transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6`}
@@ -353,8 +353,8 @@ export default function BecomeFacultyPage() {
           <StaggerGroup className="mx-auto mt-14 grid max-w-4xl gap-6 sm:grid-cols-2 lg:mt-16">
             {perks.map((perk) => (
               <StaggerItem key={perk.title} className="h-full">
-                <article className="h-full rounded-3xl border border-navy-900/7 bg-white/85 p-6 shadow-soft backdrop-blur-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-well-400 to-navy-700 text-white">
+                <article className="h-full rounded-3xl border border-navy-900/7 bg-white/85 p-6 shadow-soft backdrop-blur-sm transition-all duration-500 hover:shadow-lift">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-well-700 text-white">
                     <perk.icon className="size-6" strokeWidth={1.75} />
                   </span>
                   <h3 className="mt-5 text-lg font-semibold">{perk.title}</h3>
@@ -432,7 +432,7 @@ export default function BecomeFacultyPage() {
               </p>
               <Link
                 href="/become-a-faculty/apply"
-                className="group mt-9 inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-semibold text-navy-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-50 hover:shadow-lift"
+                className="group mt-9 inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-semibold text-navy-900 transition-all duration-300 hover:bg-gold-50 hover:shadow-lift"
               >
                 Apply now
                 <ArrowRight className="size-4.5 transition-transform duration-300 group-hover:translate-x-1" />

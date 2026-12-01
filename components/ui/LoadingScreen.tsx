@@ -99,7 +99,7 @@ export default function LoadingScreen() {
               </p>
               <span className="mt-1 h-[3px] w-40 overflow-hidden rounded-full bg-well-100">
                 <motion.span
-                  className="block h-full rounded-full bg-gradient-to-r from-well-500 via-navy-600 to-gold-500"
+                  className="block h-full rounded-full bg-well-700"
                   initial={{ x: "-100%" }}
                   animate={{ x: "0%" }}
                   transition={{ duration: 1.4, ease: "easeInOut" }}

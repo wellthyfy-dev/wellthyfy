@@ -104,7 +104,7 @@ export default async function ManageBatchPage({
     batch.status === "cancelled" ? ["cancelled"] : ["open", "closed", "completed"];
 
   return (
-    <div className="relative pb-24 pt-28 md:pt-36">
+    <div className="relative pb-20 pt-8 md:pt-10">
       <div className="container-page">
         <div className="mx-auto max-w-5xl">
           <Link
@@ -229,7 +229,7 @@ export default async function ManageBatchPage({
               )}
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 justify-self-start rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-5 py-2.5 text-sm font-semibold text-white shadow-glow-green transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 justify-self-start rounded-full bg-well-700 px-5 py-2.5 text-sm font-semibold text-white shadow-glow-green transition-transform"
               >
                 <Save className="size-4" />
                 Save details
@@ -259,7 +259,7 @@ export default async function ManageBatchPage({
                     )}
                   >
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-well-400 to-navy-700 text-xs font-bold text-white">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-well-700 text-xs font-bold text-white">
                         {s.seq}
                       </span>
                       <div className="min-w-0 flex-1">
@@ -284,7 +284,7 @@ export default async function ManageBatchPage({
                           href={meetingUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-well-600 to-well-700 px-4 py-2 text-xs font-semibold text-white shadow-glow-green"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-well-700 px-4 py-2 text-xs font-semibold text-white shadow-glow-green"
                         >
                           <PlayCircle className="size-4" />
                           Start class

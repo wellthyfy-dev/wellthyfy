@@ -61,7 +61,7 @@ export default async function CourseModulesPage({
   const lessons = (rows ?? []) as Lesson[];
 
   return (
-    <div className="relative pb-24 pt-28 md:pt-36">
+    <div className="relative pb-20 pt-8 md:pt-10">
       <div className="container-page">
         <div className="mx-auto max-w-4xl">
           <Link
@@ -179,7 +179,7 @@ export default async function CourseModulesPage({
                       </form>
                       <Link
                         href={`/dashboard/faculty/courses/${course.id}/modules/${l.id}`}
-                        className="ml-1 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-4 py-2 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5"
+                        className="ml-1 inline-flex items-center gap-1.5 rounded-full bg-well-700 px-4 py-2 text-xs font-semibold text-white transition-transform"
                       >
                         <Pencil className="size-3.5" />
                         Edit
@@ -205,7 +205,7 @@ export default async function CourseModulesPage({
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-5 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-full bg-well-700 px-5 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform"
               >
                 <Plus className="size-4" />
                 Add module

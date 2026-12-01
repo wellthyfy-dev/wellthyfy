@@ -43,7 +43,7 @@ export default function ScrollToTop() {
           whileHover={{ scale: 1.12 }}
           whileTap={{ scale: 0.9 }}
           transition={{ type: "spring", stiffness: 380, damping: 22 }}
-          className="group fixed bottom-24 right-5 z-50 grid size-13 place-items-center rounded-full bg-white/90 shadow-lift backdrop-blur-md ring-1 ring-navy-900/8 sm:bottom-28 sm:right-8"
+          className="group fixed bottom-21 right-5 z-40 grid size-11 place-items-center rounded-full border border-border bg-white shadow-lift sm:bottom-22 sm:right-6.5"
         >
           {/* Reading-progress ring */}
           <svg
@@ -73,7 +73,7 @@ export default function ScrollToTop() {
             </defs>
           </svg>
           <ArrowUp
-            className="size-5 text-navy-800 transition-transform duration-300 group-hover:-translate-y-0.5"
+            className="size-5 text-navy-800 transition-transform duration-300"
             strokeWidth={2.4}
           />
         </motion.button>

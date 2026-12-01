@@ -60,7 +60,7 @@ export default function WhyWellthyfy() {
                 whileHover={{ y: -4 }}
                 className="absolute -bottom-4 left-0 flex max-w-[17rem] items-start gap-3 rounded-2xl border border-well-100 bg-white/95 p-4 shadow-lift backdrop-blur-md sm:left-2"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-well-500 to-navy-700 text-white shadow-glow-green">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-well-700 text-white shadow-glow-green">
                   <ShieldCheck className="size-5" strokeWidth={2} />
                 </span>
                 <span>
@@ -159,7 +159,7 @@ export default function WhyWellthyfy() {
             <Reveal delay={0.2}>
               <Link
                 href="/contact"
-                className="group mt-9 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-6 py-3.5 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift"
+                className="group mt-9 inline-flex items-center gap-2 rounded-full bg-well-700 px-6 py-3.5 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:shadow-lift"
               >
                 Talk to us
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />

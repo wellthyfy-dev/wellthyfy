@@ -61,7 +61,7 @@ export default async function CertificatePage({
   const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(verifyUrl)}`;
 
   return (
-    <div className="relative px-4 pb-24 pt-28 sm:px-6 md:pt-36">
+    <div className="relative px-4 pb-20 pt-8 sm:px-6 md:pt-10">
       {/* Print only the certificate, on one landscape page. */}
       <style>{`
         @page { size: A4 landscape; margin: 0; }
@@ -94,7 +94,7 @@ export default async function CertificatePage({
         >
           <div className="absolute inset-3 rounded-2xl border-2 border-gold-400 sm:inset-5" />
           <div className="absolute inset-5 rounded-xl border border-gold-200 sm:inset-8" />
-          <div className="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-well-600 via-navy-700 to-gold-500" />
+          <div className="absolute inset-x-0 top-0 h-2 bg-well-700" />
 
           <div className="relative flex h-full flex-col items-center justify-between px-[8%] py-[6%] text-center">
             <div className="flex flex-col items-center">

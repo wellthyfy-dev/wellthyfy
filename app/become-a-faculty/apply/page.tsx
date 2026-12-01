@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ApplyPage() {
   return (
-    <div className="relative pb-24 pt-32 md:pt-40">
+    <div className="relative pb-20 pt-8 md:pt-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

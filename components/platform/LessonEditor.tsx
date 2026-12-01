@@ -376,7 +376,7 @@ export default function LessonEditor({ lesson, courseSlug }: { lesson: Lesson; c
         <button
           type="submit"
           disabled={pending || busy !== null}
-          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
+          className="inline-flex items-center gap-2 rounded-full bg-well-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-transform disabled:translate-y-0 disabled:opacity-70"
         >
           {pending ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
           Save module

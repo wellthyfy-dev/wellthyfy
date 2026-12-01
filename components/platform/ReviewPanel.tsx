@@ -106,7 +106,7 @@ export default function ReviewPanel({
           <button
             type="submit"
             disabled={approving}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-well-700 px-6 py-3.5 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift disabled:translate-y-0 disabled:opacity-70"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-well-700 px-6 py-3.5 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:shadow-lift disabled:translate-y-0 disabled:opacity-70"
           >
             {approving ? (
               <>

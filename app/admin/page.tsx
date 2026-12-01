@@ -7,7 +7,7 @@ import { AdminSignIn } from "@/components/platform/AdminSignIn";
 import { getSessionProfile, requireAdmin } from "@/lib/supabase/auth";
 
 const rowClass =
-  "group flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-navy-900/7 bg-white/85 p-5 shadow-soft backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift";
+  "group flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-navy-900/7 bg-white/85 p-5 shadow-soft backdrop-blur-sm transition-all duration-300 hover:shadow-lift";
 const badgeClass =
   "rounded-full border border-gold-200 bg-gold-50 px-3 py-1.5 text-xs font-semibold text-gold-800";
 

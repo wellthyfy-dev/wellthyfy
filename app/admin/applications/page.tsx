@@ -73,7 +73,7 @@ export default async function ApplicationsPage({
             <li key={a.id}>
               <Link
                 href={`/admin/applications/${a.id}`}
-                className="group flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-navy-900/7 bg-white/85 p-5 shadow-soft backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift"
+                className="group flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-navy-900/7 bg-white/85 p-5 shadow-soft backdrop-blur-sm transition-all duration-300 hover:shadow-lift"
               >
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold text-ink">{a.full_name}</p>

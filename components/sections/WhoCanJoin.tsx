@@ -152,7 +152,7 @@ export default function WhoCanJoin() {
                   </p>
                   <Link
                     href="/contact"
-                    className="group relative mt-7 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift"
+                    className="group relative mt-7 inline-flex items-center gap-2 rounded-full bg-well-700 px-6 py-3 text-sm font-semibold text-white shadow-glow-green transition-all duration-300 hover:shadow-lift"
                   >
                     This is me — get started
                     <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />

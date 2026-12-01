@@ -186,7 +186,7 @@ function ContactForm() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-well-600 via-well-500 to-navy-700 px-7 py-4 text-base font-semibold text-white shadow-glow-green transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift disabled:translate-y-0 disabled:opacity-70"
+            className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-well-700 px-7 py-4 text-base font-semibold text-white shadow-glow-green transition-all duration-300 hover:shadow-lift disabled:translate-y-0 disabled:opacity-70"
           >
             {status === "sending" ? (
               <>
@@ -303,7 +303,7 @@ export default function Contact({ showHeading = true }: { showHeading?: boolean 
                   <li key={d.label}>
                     <a
                       href={d.href}
-                      className="group flex items-center gap-4 rounded-2xl border border-navy-900/7 bg-white/85 p-5 shadow-soft backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+                      className="group flex items-center gap-4 rounded-2xl border border-navy-900/7 bg-white/85 p-5 shadow-soft backdrop-blur-sm transition-all duration-300 hover:shadow-lift"
                     >
                       <span
                         className={`grid size-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${d.tile} text-white transition-transform duration-300 group-hover:scale-110`}
@@ -324,7 +324,7 @@ export default function Contact({ showHeading = true }: { showHeading?: boolean 
 
                 <li className="sm:col-span-2 lg:col-span-1">
                   <div className="flex items-start gap-4 rounded-2xl border border-navy-900/7 bg-white/85 p-5 shadow-soft backdrop-blur-sm">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-well-500 to-navy-700 text-white">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-well-700 text-white">
                       <MapPin className="size-5.5" strokeWidth={2} />
                     </span>
                     <span>

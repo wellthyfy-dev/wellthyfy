@@ -62,7 +62,7 @@ export default function EnrollPanel({
         </p>
         <a
           href="/dashboard/student"
-          className="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-5 py-2.5 text-sm font-semibold text-white"
+          className="mt-5 inline-flex items-center gap-2 rounded-full bg-well-700 px-5 py-2.5 text-sm font-semibold text-white"
         >
           Go to my dashboard
         </a>
@@ -82,7 +82,7 @@ export default function EnrollPanel({
         </p>
         <a
           href="/dashboard/student"
-          className="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-well-600 to-navy-700 px-5 py-2.5 text-sm font-semibold text-white"
+          className="mt-5 inline-flex items-center gap-2 rounded-full bg-well-700 px-5 py-2.5 text-sm font-semibold text-white"
         >
           Go to my dashboard
         </a>
@@ -276,7 +276,7 @@ export default function EnrollPanel({
             <button
               type="submit"
               disabled={pending || (batches.length > 0 && !batchId)}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-well-600 via-well-500 to-navy-700 px-7 py-3.5 text-base font-semibold text-white shadow-glow-green transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift disabled:translate-y-0 disabled:opacity-70"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-well-700 px-7 py-3.5 text-base font-semibold text-white shadow-glow-green transition-all duration-300 hover:shadow-lift disabled:translate-y-0 disabled:opacity-70"
             >
               {pending ? (
                 <>

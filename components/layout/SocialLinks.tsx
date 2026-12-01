@@ -36,9 +36,9 @@ export default function SocialLinks() {
             aria-label={
               s.label === "WhatsApp" ? "Chat with Wellthyfy on WhatsApp" : `Wellthyfy on ${s.label}`
             }
-            className="grid size-11 place-items-center rounded-full border border-navy-900/8 bg-white text-navy-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-transparent hover:bg-gradient-to-br hover:from-well-600 hover:to-navy-700 hover:text-white hover:shadow-glow-green"
+            className="grid size-10 place-items-center rounded-full border border-white/15 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
           >
-            <svg viewBox="0 0 30 30" className="size-5 fill-current" aria-hidden="true">
+            <svg viewBox="0 0 30 30" className="size-4.5 fill-current" aria-hidden="true">
               <path d={s.path} />
             </svg>
           </a>
