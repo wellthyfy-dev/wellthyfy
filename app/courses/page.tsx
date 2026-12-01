@@ -9,6 +9,9 @@ import { accentStyles, cn } from "@/lib/accents";
 import { CATALOGUE_COUNT, coursePillars, coursesForPillar } from "@/lib/courses";
 import { courses as skillCourses } from "@/lib/site";
 
+/** Re-check published courses every 5 min, so changes made directly in the DB still appear. */
+export const revalidate = 300;
+
 export const metadata: Metadata = pageMetadata({
   title: "Wellness, Wealth & Skill Courses in Puducherry",
   description:

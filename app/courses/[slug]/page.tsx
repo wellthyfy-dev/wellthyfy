@@ -16,6 +16,7 @@ import {
   Layers,
   MapPin,
   MessageCircle,
+  PlayCircle,
   User,
   Users,
   Video,
@@ -47,6 +48,7 @@ import { whatsappUrl } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
 import { getSessionProfile } from "@/lib/supabase/auth";
 import CourseOutline from "@/components/platform/CourseOutline";
+import VideoPlayer from "@/components/platform/VideoPlayer";
 import type { OutlineItem } from "@/lib/lessons";
 
 export const dynamic = "force-dynamic";
@@ -112,6 +114,14 @@ export default async function CourseDetailPage({
   // Recorded modules (titles only; content needs enrolment).
   const { data: outlineRows } = await db.rpc("course_outline", { p_course: course.id });
   const outline = (outlineRows ?? []) as OutlineItem[];
+
+  // Udemy-style "preview this course": the first free-preview module with a
+  // video plays right here, for everyone (RLS allows preview rows publicly).
+  const previewItem = outline.find((l) => l.is_preview && l.has_video);
+  const { data: previewRow } = previewItem
+    ? await db.from("course_lessons").select("video_url").eq("id", previewItem.id).maybeSingle()
+    : { data: null };
+  const previewVideo = (previewRow as { video_url: string | null } | null)?.video_url ?? null;
   const canLearn =
     existing?.status === "verified" || profile?.id === course.faculty_id || Boolean(profile?.is_admin);
   const { data: batchRows } = await db
@@ -199,7 +209,17 @@ export default async function CourseDetailPage({
         <div className="mt-7 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
           {/* Main */}
           <div className="min-w-0">
-            {course.cover_url && (
+            {previewVideo && (
+              <div className="mb-7">
+                <VideoPlayer url={previewVideo} title={`${course.title} — preview`} />
+                <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-ink-soft">
+                  <PlayCircle className="size-3.5 text-well-600" />
+                  Free preview · {previewItem?.title}
+                </p>
+              </div>
+            )}
+
+            {!previewVideo && course.cover_url && (
               <div className="relative mb-7 aspect-[2/1] w-full overflow-hidden rounded-3xl border border-navy-900/7 shadow-soft">
                 <Image
                   src={course.cover_url}

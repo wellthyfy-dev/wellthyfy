@@ -10,6 +10,9 @@ import Testimonials from "@/components/sections/Testimonials";
 import WhoCanJoin from "@/components/sections/WhoCanJoin";
 import { pageMetadata } from "@/lib/seo";
 
+/** Re-check published courses every 5 min, so changes made directly in the DB still appear. */
+export const revalidate = 300;
+
 export const metadata: Metadata = pageMetadata({
   title: "Wellthyfy Lifestyle Ventures | Official Website, Puducherry",
   absoluteTitle: true,
