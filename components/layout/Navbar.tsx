@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Logo } from "@/components/ui/Logo";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { canUseFacultyArea } from "@/lib/faculty";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 import { navLinks, siteConfig } from "@/lib/site";
@@ -46,12 +47,13 @@ export default function Navbar() {
       if (alive) setAccount((a) => a ?? { label: "My learning", href: "/dashboard" });
       const { data } = await supabase
         .from("profiles")
-        .select("role, is_admin")
+        .select("role, is_admin, email")
         .eq("id", userId)
         .maybeSingle();
       if (!alive) return;
       if (data?.is_admin) setAccount({ label: "Admin", href: "/admin" });
-      else if (data?.role === "faculty") setAccount({ label: "Faculty dashboard", href: "/dashboard" });
+      // Same rule as /dashboard: faculty role AND a @wellthyfy.in address.
+      else if (data && canUseFacultyArea(data)) setAccount({ label: "Faculty dashboard", href: "/dashboard" });
       else setAccount({ label: "My learning", href: "/dashboard" });
     };
 

@@ -1,5 +1,5 @@
 import Script from "next/script";
-import { GA_MEASUREMENT_ID, GOOGLE_ADS_ID } from "@/lib/gtag";
+import { GA_MEASUREMENT_ID, GOOGLE_ADS_ID, GTM_ID } from "@/lib/gtag";
 
 /**
  * Google tags: GA4 analytics + the Google Ads account tag.
@@ -21,6 +21,26 @@ export default function GoogleTags() {
 
   return (
     <>
+      {/* Google Tag Manager container. Shares window.dataLayer with gtag below. */}
+      <Script id="gtm-init" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        `}
+      </Script>
+      <Script
+        src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+        strategy="afterInteractive"
+      />
+      <noscript>
+        <iframe
+          src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+          height="0"
+          width="0"
+          style={{ display: "none", visibility: "hidden" }}
+          title="Google Tag Manager"
+        />
+      </noscript>
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
         strategy="afterInteractive"

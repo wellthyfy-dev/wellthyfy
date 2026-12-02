@@ -2,6 +2,9 @@
 
 export const GA_MEASUREMENT_ID = "G-P5HSPELBTT";
 
+/** Google Tag Manager container. */
+export const GTM_ID = "GTM-MTSZFFDB";
+
 /** Google Ads account tag. */
 export const GOOGLE_ADS_ID = "AW-18476470426";
 
