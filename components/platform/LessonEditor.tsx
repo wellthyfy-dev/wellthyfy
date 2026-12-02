@@ -286,7 +286,7 @@ export default function LessonEditor({ lesson, courseSlug }: { lesson: Lesson; c
           className={fieldClass}
         />
         <p className="mt-2 text-xs leading-relaxed text-ink-soft">
-          Upload the video to YouTube as <strong>Unlisted</strong> (not Public), Vimeo, Bunny Stream or
+          Upload the video to YouTube as <strong>Unlisted</strong> (not Public), Vimeo, VideoPress, Bunny Stream or
           Google Drive (shared as &ldquo;Anyone with the link&rdquo;), then paste the link here.
         </p>
         {video && !embed && (

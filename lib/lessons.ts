@@ -102,6 +102,14 @@ export function videoEmbed(raw: string | null | undefined): VideoEmbed | null {
       : null;
   }
 
+  // VideoPress: videopress.com/v/<guid> or /embed/<guid>
+  if (host === "videopress.com" || host === "video.wordpress.com") {
+    const m = url.pathname.match(/^\/(?:v|embed)\/([a-zA-Z0-9]{6,})/);
+    return m
+      ? { kind: "iframe", src: `https://videopress.com/embed/${m[1]}?autoPlay=0&controls=1&playsinline=1&preloadContent=metadata` }
+      : null;
+  }
+
   // Google Drive: /file/d/<id>/view → /preview
   if (host === "drive.google.com") {
     const m = url.pathname.match(/^\/file\/d\/([\w-]{10,})/);

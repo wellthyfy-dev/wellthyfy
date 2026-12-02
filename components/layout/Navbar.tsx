@@ -29,7 +29,7 @@ const EXPLORE = [
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [signedIn, setSignedIn] = useState(false);
+  const [account, setAccount] = useState<{ label: string; href: string } | null>(null);
   const [open, setOpen] = useState(false);
 
   // Read auth in the browser rather than in the layout: touching cookies
@@ -37,11 +37,29 @@ export default function Navbar() {
   useEffect(() => {
     const supabase = createClient();
     let alive = true;
-    supabase.auth.getUser().then(({ data }) => {
-      if (alive) setSignedIn(Boolean(data.user));
-    });
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSignedIn(Boolean(session?.user));
+
+    const load = async (userId: string | undefined) => {
+      if (!userId) {
+        if (alive) setAccount(null);
+        return;
+      }
+      if (alive) setAccount((a) => a ?? { label: "My learning", href: "/dashboard" });
+      const { data } = await supabase
+        .from("profiles")
+        .select("role, is_admin")
+        .eq("id", userId)
+        .maybeSingle();
+      if (!alive) return;
+      if (data?.is_admin) setAccount({ label: "Admin", href: "/admin" });
+      else if (data?.role === "faculty") setAccount({ label: "Faculty dashboard", href: "/dashboard" });
+      else setAccount({ label: "My learning", href: "/dashboard" });
+    };
+
+    supabase.auth.getUser().then(({ data }) => load(data.user?.id));
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") {
+        load(session?.user?.id);
+      }
     });
     return () => {
       alive = false;
@@ -123,9 +141,9 @@ export default function Navbar() {
         </ul>
 
         <div className="ml-auto hidden items-center gap-2 lg:flex">
-          {signedIn ? (
-            <Link href="/dashboard" className={cn(buttonVariants(), "h-10 px-4 text-sm font-semibold")}>
-              My learning
+          {account ? (
+            <Link href={account.href} className={cn(buttonVariants(), "h-10 px-4 text-sm font-semibold")}>
+              {account.label}
             </Link>
           ) : (
             <>
@@ -206,12 +224,12 @@ export default function Navbar() {
             </div>
 
             <div className="grid gap-2 border-t border-border p-5">
-              {signedIn ? (
+              {account ? (
                 <SheetClose
-                  render={<Link href="/dashboard" />}
+                  render={<Link href={account.href} />}
                   className={cn(buttonVariants(), "h-11 text-sm font-semibold")}
                 >
-                  My learning
+                  {account.label}
                 </SheetClose>
               ) : (
                 <>

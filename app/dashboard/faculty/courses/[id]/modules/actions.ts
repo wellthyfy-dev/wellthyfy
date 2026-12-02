@@ -81,7 +81,7 @@ export async function saveLesson(_prev: LessonFormState, form: FormData): Promis
   if (videoUrl && !videoEmbed(videoUrl)) {
     return {
       error:
-        "That video link isn't supported. Use a YouTube (Unlisted), Vimeo, Bunny Stream or Google Drive link, or a direct .mp4 link.",
+        "That video link isn't supported. Use a YouTube (Unlisted), Vimeo, VideoPress, Bunny Stream or Google Drive link, or a direct .mp4 link.",
       saved: false,
     };
   }
