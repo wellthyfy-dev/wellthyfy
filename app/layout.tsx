@@ -52,6 +52,10 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
+  // Google Search Console ownership check; renders <meta name="google-site-verification">.
+  verification: {
+    google: "ujC7cDzBj-nkb54muVnTHn4t_ENVaVZ5AVeFXYcxgiA",
+  },
 };
 
 export const viewport: Viewport = {
