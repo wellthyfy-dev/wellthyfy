@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
 import { BadgeCheck, ShieldAlert } from "lucide-react";
+import CertificateCard, { formatIssued } from "@/components/platform/CertificateCard";
 import PrintButton from "@/components/platform/PrintButton";
-import { Logo } from "@/components/ui/Logo";
 import type { Certificate } from "@/lib/lessons";
 import { siteOrigin } from "@/lib/site-origin";
 import { createPublicClient } from "@/lib/supabase/public";
@@ -34,14 +34,6 @@ export async function generateMetadata({
     robots: { index: false, follow: false },
   };
 }
-
-const formatIssued = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Asia/Kolkata",
-  });
 
 /** Public certificate + verification page. */
 export default async function CertificatePage({
@@ -88,55 +80,14 @@ export default async function CertificatePage({
         )}
 
         {/* The certificate */}
-        <div
-          id="certificate"
-          className="relative aspect-[1.414/1] w-full overflow-hidden rounded-3xl bg-white shadow-lift"
-        >
-          <div className="absolute inset-3 rounded-2xl border-2 border-gold-400 sm:inset-5" />
-          <div className="absolute inset-5 rounded-xl border border-gold-200 sm:inset-8" />
-          <div className="absolute inset-x-0 top-0 h-2 bg-well-700" />
-
-          <div className="relative flex h-full flex-col items-center justify-between px-[8%] py-[6%] text-center">
-            <div className="flex flex-col items-center">
-              <Logo variant="header" />
-              <p className="mt-[3%] text-[clamp(0.55rem,1.2vw,0.8rem)] font-semibold uppercase tracking-[0.35em] text-gold-700">
-                Certificate of completion
-              </p>
-            </div>
-
-            <div>
-              <p className="text-[clamp(0.6rem,1.4vw,0.95rem)] text-ink-soft">This is to certify that</p>
-              <p className="mt-[2%] font-display text-[clamp(1.4rem,4.6vw,3.4rem)] font-semibold leading-tight text-navy-900">
-                {cert.student_name}
-              </p>
-              <div className="mx-auto mt-[2%] h-px w-2/3 bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
-              <p className="mt-[2%] text-[clamp(0.6rem,1.4vw,0.95rem)] text-ink-soft">
-                has successfully completed the course
-              </p>
-              <p className="mt-[1.5%] font-display text-[clamp(1rem,2.8vw,2rem)] font-semibold text-well-800">
-                {cert.course_title}
-              </p>
-            </div>
-
-            <div className="grid w-full grid-cols-3 items-end gap-4 text-[clamp(0.5rem,1.1vw,0.8rem)]">
-              <div className="text-left">
-                <p className="font-semibold text-ink">{cert.faculty_name ?? "Wellthyfy Faculty"}</p>
-                <div className="my-1 h-px w-full max-w-40 bg-navy-900/20" />
-                <p className="text-ink-soft">Faculty</p>
-              </div>
-              <div className="flex flex-col items-center">
-                {/* eslint-disable-next-line @next/next/no-img-element -- data URL */}
-                <img src={qr} alt="QR code to verify this certificate" className="size-[clamp(2.75rem,8vw,5.5rem)]" />
-                <p className="mt-1 font-mono text-ink-soft">{cert.code}</p>
-              </div>
-              <div className="text-right">
-                <p className="font-semibold text-ink">{formatIssued(cert.issued_at)}</p>
-                <div className="my-1 ml-auto h-px w-full max-w-40 bg-navy-900/20" />
-                <p className="text-ink-soft">Date of issue</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <CertificateCard
+          studentName={cert.student_name}
+          courseTitle={cert.course_title}
+          facultyName={cert.faculty_name}
+          issuedAt={cert.issued_at}
+          code={cert.code}
+          qr={qr}
+        />
 
         {!cert.revoked && (
           <div className="mt-8 flex flex-wrap items-center gap-3">
