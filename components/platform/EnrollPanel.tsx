@@ -1,9 +1,10 @@
 "use client";
 
-import { AlertCircle, CalendarDays, CheckCircle2, Copy, Loader2, MapPin, Send, Video } from "lucide-react";
-import { useActionState, useState } from "react";
-import { submitEnrollment, type EnrollState } from "@/app/courses/[slug]/actions";
+import { AlertCircle, CalendarDays, CheckCircle2, Copy, Gift, Loader2, MapPin, Send, Video } from "lucide-react";
+import { useActionState, useState, useTransition } from "react";
+import { enrolFreeWithCoupon, submitEnrollment, type EnrollState } from "@/app/courses/[slug]/actions";
 import { cn } from "@/lib/accents";
+import CouponField, { type AppliedCoupon } from "./CouponField";
 import RazorpayCheckout from "./RazorpayCheckout";
 import { formatINR } from "@/lib/platform";
 import { fieldClass, labelClass } from "./AuthForm";
@@ -40,26 +41,43 @@ export default function EnrollPanel({
   const [copied, setCopied] = useState(false);
   const firstOpen = batches.find((b) => b.seatsLeft > 0)?.id ?? "";
   const [batchId, setBatchId] = useState(batches.length === 1 ? firstOpen : "");
-  const payOnline = online && amount > 0;
-  const [showUpi, setShowUpi] = useState(!payOnline);
+  const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
+  // What the student pays now; the server prices every order again.
+  const price = coupon ? coupon.finalInr : amount;
+  const freeByCoupon = coupon !== null && coupon.finalInr === 0;
+  const qr = coupon?.qrSvg || qrSvg;
+  const payOnline = online && price > 0;
+  const [showUpi, setShowUpi] = useState(!(online && amount > 0));
   const [paidId, setPaidId] = useState<string | null>(null);
   const [state, formAction, pending] = useActionState<EnrollState, FormData>(submitEnrollment, {
     error: null,
   });
+  const [freeState, setFreeState] = useState<EnrollState>({ error: null });
+  const [freePending, startFree] = useTransition();
 
-  if (paidId) {
+  const enrolFree = () =>
+    startFree(async () => {
+      if (!coupon) return;
+      setFreeState(
+        await enrolFreeWithCoupon({ courseId, slug, batchId: batchId || null, code: coupon.code }),
+      );
+    });
+
+  if (paidId || freeState.ok) {
     return (
       <div className="rounded-2xl border border-well-200 bg-well-50 p-6">
         <CheckCircle2 className="size-7 text-well-600" />
         <p className="mt-3 font-display text-lg font-semibold text-ink">You&apos;re enrolled!</p>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-          Payment received
+          {freeState.ok ? "Your coupon covered the full fee" : "Payment received"}
           {batches.length > 0 ? " and your seat is confirmed" : ""}. A confirmation is on its way
           to your email{batches.length > 0 ? " and your classes are in your dashboard" : ""}.
         </p>
-        <p className="mt-2 text-xs text-ink-soft">
-          Payment ID <span className="font-mono">{paidId}</span>
-        </p>
+        {paidId && (
+          <p className="mt-2 text-xs text-ink-soft">
+            Payment ID <span className="font-mono">{paidId}</span>
+          </p>
+        )}
         <a
           href="/dashboard/student"
           className="mt-5 inline-flex items-center gap-2 rounded-full bg-well-700 px-5 py-2.5 text-sm font-semibold text-white"
@@ -93,8 +111,23 @@ export default function EnrollPanel({
   return (
     <div className="rounded-2xl border border-navy-900/7 bg-white p-6">
       <p className="font-display text-lg font-semibold text-ink">
-        Pay {amount === 0 ? "nothing — this course is free" : formatINR(amount)}
+        {amount === 0 ? (
+          "Pay nothing — this course is free"
+        ) : freeByCoupon ? (
+          "Free with your coupon"
+        ) : (
+          <>Pay {formatINR(price)}</>
+        )}
+        {coupon && (
+          <span className="ml-2 text-sm font-normal text-ink-soft line-through">{formatINR(amount)}</span>
+        )}
       </p>
+
+      {amount > 0 && (
+        <div className="mt-4">
+          <CouponField courseId={courseId} applied={coupon} onChange={setCoupon} />
+        </div>
+      )}
 
       {batches.length > 0 && (
         <fieldset className="mt-5">
@@ -159,12 +192,45 @@ export default function EnrollPanel({
         </fieldset>
       )}
 
+      {freeByCoupon && (
+        <div className="mt-6 grid gap-3">
+          {freeState.error && (
+            <p
+              role="alert"
+              className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+            >
+              <AlertCircle className="mt-0.5 size-4.5 shrink-0 text-red-600" />
+              {freeState.error}
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={enrolFree}
+            disabled={freePending || (batches.length > 0 && !batchId)}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-well-700 px-7 py-3.5 text-base font-semibold text-white shadow-glow-green transition-all duration-300 hover:shadow-lift disabled:opacity-70"
+          >
+            {freePending ? (
+              <>
+                <Loader2 className="size-4.5 animate-spin" />
+                Enrolling…
+              </>
+            ) : (
+              <>
+                <Gift className="size-4.5" />
+                Enrol for free
+              </>
+            )}
+          </button>
+        </div>
+      )}
+
       {payOnline && (
         <div className="mt-6">
           <RazorpayCheckout
             courseId={courseId}
             batchId={batchId}
-            amount={amount}
+            amount={price}
+            couponCode={coupon?.code ?? null}
             disabled={batches.length > 0 && !batchId}
             onPaid={setPaidId}
           />
@@ -179,20 +245,20 @@ export default function EnrollPanel({
         </div>
       )}
 
-      {showUpi && (
+      {showUpi && !freeByCoupon && (
         <div className={cn("mt-6", payOnline && "border-t border-navy-900/7 pt-6")}>
-          {amount > 0 && (
+          {price > 0 && (
             <>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                Scan the QR with any UPI app, or pay to the ID below. Then enter the UTR / reference
-                number from your payment so our team can confirm it.
+                Scan the QR with any UPI app, or pay {formatINR(price)} to the ID below. Then enter
+                the UTR / reference number from your payment so our team can confirm it.
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-5">
                 <div
                   className="shrink-0 rounded-2xl border border-navy-900/10 bg-white p-3 [&>svg]:block [&>svg]:size-40"
                   // Generated server-side from the UPI deep link; no user input.
-                  dangerouslySetInnerHTML={{ __html: qrSvg }}
+                  dangerouslySetInnerHTML={{ __html: qr }}
                 />
 
                 <div className="min-w-0">
@@ -230,6 +296,7 @@ export default function EnrollPanel({
             <input type="hidden" name="course_id" value={courseId} />
             <input type="hidden" name="slug" value={slug} />
             <input type="hidden" name="batch_id" value={batchId} />
+            <input type="hidden" name="coupon_code" value={coupon?.code ?? ""} />
 
             <div>
               <label htmlFor="utr" className={labelClass}>

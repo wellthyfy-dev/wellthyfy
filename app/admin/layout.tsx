@@ -65,6 +65,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             { href: "/admin/applications", label: "Applications", badge: apps.count ?? 0 },
             { href: "/admin/payments", label: "Payments", badge: payments.count ?? 0 },
             { href: "/admin/courses", label: "Courses", badge: courses.count ?? 0 },
+            { href: "/admin/coupons", label: "Coupons" },
           ]}
         />
 

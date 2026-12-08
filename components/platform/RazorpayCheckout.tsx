@@ -58,13 +58,16 @@ export default function RazorpayCheckout({
   courseId,
   batchId,
   amount,
+  couponCode,
   disabled,
   onPaid,
 }: {
   courseId: string;
   batchId: string;
-  /** Course price in rupees, for the button label. */
+  /** Price in rupees after any coupon, for the button label. */
   amount: number;
+  /** Applied coupon; the server re-prices the order with it. */
+  couponCode?: string | null;
   disabled?: boolean;
   onPaid: (paymentId: string) => void;
 }) {
@@ -86,7 +89,11 @@ export default function RazorpayCheckout({
         key_id: string;
         course_title: string;
         prefill: { name: string; email: string; contact: string };
-      }>("/api/razorpay/create-order", { course_id: courseId, batch_id: batchId || null }),
+      }>("/api/razorpay/create-order", {
+        course_id: courseId,
+        batch_id: batchId || null,
+        coupon_code: couponCode || null,
+      }),
     ]);
 
     if (order.error) {

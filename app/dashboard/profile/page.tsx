@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Update contact details and Aadhaar after onboarding. */
+/** Update contact details after onboarding. */
 export default async function EditProfilePage() {
   const { profile } = await requireProfile();
 
@@ -27,7 +27,7 @@ export default async function EditProfilePage() {
         <AuthShell
           role={profile.role}
           title="Edit your profile"
-          subtitle={`Signed in as ${profile.email}. Upload new Aadhaar images only if you need to replace them.`}
+          subtitle={`Signed in as ${profile.email}.`}
         >
           <ProfileForm profile={profile} mode="edit" />
         </AuthShell>

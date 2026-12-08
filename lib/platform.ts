@@ -96,12 +96,56 @@ export type Order = {
   payer_note: string | null;
   /** The live batch chosen at enrolment, when the course runs in batches. */
   batch_id: string | null;
-  /** 'razorpay' orders are verified automatically; `utr` holds the payment id. */
-  payment_method?: "upi" | "razorpay";
+  /**
+   * 'razorpay' orders are verified automatically; `utr` holds the payment id.
+   * 'coupon' orders were made free by a 100% coupon.
+   */
+  payment_method?: "upi" | "razorpay" | "coupon";
+  /** Coupon applied at checkout; `amount_inr` is already after the discount. */
+  coupon_code?: string | null;
+  discount_inr?: number;
   status: OrderStatus;
   created_at: string;
   reviewed_at: string | null;
 };
+
+/** Mirrors `public.coupons`. */
+export type Coupon = {
+  id: string;
+  code: string;
+  description: string | null;
+  kind: "percent" | "flat";
+  value: number;
+  course_id: string | null;
+  max_uses: number | null;
+  starts_at: string | null;
+  expires_at: string | null;
+  active: boolean;
+  created_at: string;
+};
+
+/** What `coupon_quote()` returns for a code on a course. */
+export type CouponQuote = {
+  coupon_id: string | null;
+  code: string | null;
+  list_inr: number | null;
+  discount_inr: number;
+  final_inr: number | null;
+  error: string | null;
+};
+
+/** Coupon codes are stored upper-case: letters, digits, "-" and "_", 3–30 long. */
+export const COUPON_CODE = /^[A-Z0-9_-]{3,30}$/;
+
+export const normalizeCouponCode = (raw: unknown) =>
+  String(raw ?? "")
+    .trim()
+    .toUpperCase()
+    .slice(0, 30);
+
+/** "20% off" / "₹500 off". */
+export const couponLabel = (c: Pick<Coupon, "kind" | "value">) =>
+  c.kind === "percent" ? `${c.value}% off` : `${formatINR(c.value)} off`;
 
 export const CATEGORY_META: Record<
   CourseCategory,

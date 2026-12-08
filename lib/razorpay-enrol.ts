@@ -86,6 +86,7 @@ export async function recordRazorpayPayment({
     p_amount_inr: Math.round(amountPaise / 100),
     p_rzp_order: orderId,
     p_rzp_payment: paymentId,
+    p_coupon: String(notes.coupon_id ?? "") || null,
   });
   const recorded = ((data ?? []) as Recorded[])[0];
 

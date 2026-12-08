@@ -55,7 +55,17 @@ function OrdersTable({
                   })}
                 </p>
               </td>
-              <td className="px-5 py-4 font-semibold text-navy-800">{formatINR(o.amount_inr)}</td>
+              <td className="px-5 py-4">
+                <p className="font-semibold text-navy-800">
+                  {o.amount_inr === 0 ? "Free" : formatINR(o.amount_inr)}
+                </p>
+                {o.coupon_code && (
+                  <p className="mt-0.5 text-xs text-well-700">
+                    <span className="font-mono font-semibold">{o.coupon_code}</span>
+                    {o.discount_inr ? ` · ${formatINR(o.discount_inr)} off` : ""}
+                  </p>
+                )}
+              </td>
               <td className="px-5 py-4 font-mono text-xs text-ink-soft">
                 {o.utr}
                 {o.payment_method === "razorpay" && (

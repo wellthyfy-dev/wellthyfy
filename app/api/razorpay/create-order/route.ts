@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { MIN_AMOUNT_PAISE, razorpay, razorpayConfigured, razorpayError } from "@/lib/razorpay";
+import { normalizeCouponCode, type CouponQuote } from "@/lib/platform";
 import { getSessionProfile } from "@/lib/supabase/auth";
 
 export const dynamic = "force-dynamic";
@@ -22,10 +23,11 @@ export async function POST(request: NextRequest) {
   if (!profile.profile_completed) return fail("Finish your profile before enrolling.", 403);
 
   const body = (await request.json().catch(() => null)) as
-    | { course_id?: unknown; batch_id?: unknown }
+    | { course_id?: unknown; batch_id?: unknown; coupon_code?: unknown }
     | null;
   const courseId = typeof body?.course_id === "string" ? body.course_id : "";
   const batchId = typeof body?.batch_id === "string" && body.batch_id ? body.batch_id : null;
+  const couponCode = normalizeCouponCode(body?.coupon_code);
   if (!courseId) return fail("Missing course.", 400);
 
   const { data: course } = await supabase
@@ -37,7 +39,25 @@ export async function POST(request: NextRequest) {
   if (course.status !== "published") return fail("That course is not open for enrolment.", 400);
   if (course.faculty_id === profile.id) return fail("You cannot enrol in your own course.", 400);
 
-  const amount = Math.round(Number(course.price_inr) * 100);
+  // A coupon is priced by the database for this student; the result is
+  // stamped on the order so the payment is recorded with it.
+  let priceInr = Number(course.price_inr);
+  let couponId = "";
+  if (couponCode) {
+    const { data: quoted } = await supabase.rpc("coupon_quote", {
+      p_course: course.id,
+      p_code: couponCode,
+    });
+    const q = ((quoted ?? []) as CouponQuote[])[0];
+    if (!q || q.error || !q.coupon_id || q.final_inr == null) {
+      return fail(q?.error ?? "That coupon code isn't valid.", 400);
+    }
+    if (q.final_inr === 0) return fail("This coupon makes the course free. Use “Enrol for free”.", 400);
+    priceInr = q.final_inr;
+    couponId = q.coupon_id;
+  }
+
+  const amount = Math.round(priceInr * 100);
   if (!Number.isFinite(amount) || amount < MIN_AMOUNT_PAISE) {
     return fail("This course cannot be paid for online.", 400);
   }
@@ -80,6 +100,7 @@ export async function POST(request: NextRequest) {
         batch_id: batch?.id ?? "",
         student_id: profile.id,
         course_title: course.title.slice(0, 200),
+        coupon_id: couponId,
       },
     });
 

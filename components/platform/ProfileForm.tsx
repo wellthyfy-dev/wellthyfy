@@ -1,62 +1,14 @@
 "use client";
 
-import { AlertCircle, CheckCircle2, Loader2, ShieldCheck, Upload } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Profile } from "@/lib/platform";
 import { fieldClass, labelClass } from "./AuthForm";
 
-const MAX_BYTES = 5 * 1024 * 1024;
-const ACCEPTED = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
-
-function FileField({
-  id,
-  label,
-  hint,
-  existing,
-}: {
-  id: string;
-  label: string;
-  hint: string;
-  existing: string | null;
-}) {
-  const [name, setName] = useState<string | null>(null);
-
-  return (
-    <div>
-      <label htmlFor={id} className={labelClass}>
-        {label}
-      </label>
-      <label
-        htmlFor={id}
-        className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-navy-900/20 bg-white px-4 py-3.5 text-sm transition-colors hover:border-well-400 hover:bg-well-50/50"
-      >
-        <Upload className="size-4.5 shrink-0 text-navy-600" strokeWidth={2} />
-        <span className="min-w-0 flex-1">
-          <span className="block truncate font-medium text-ink">
-            {name ?? (existing ? "Replace uploaded file" : "Choose a file")}
-          </span>
-          <span className="block text-xs text-ink-soft">{hint}</span>
-        </span>
-        {existing && !name && (
-          <CheckCircle2 className="size-4.5 shrink-0 text-well-600" aria-label="Already uploaded" />
-        )}
-      </label>
-      <input
-        id={id}
-        name={id}
-        type="file"
-        accept={ACCEPTED.join(",")}
-        className="sr-only"
-        onChange={(e) => setName(e.target.files?.[0]?.name ?? null)}
-      />
-    </div>
-  );
-}
-
 /**
- * Profile details + Aadhaar. "onboarding" (first time) continues to the
+ * Contact details. "onboarding" (first time) continues to the
  * dashboard; "edit" (from /dashboard/profile) saves in place and confirms.
  */
 export default function ProfileForm({
@@ -81,32 +33,11 @@ export default function ProfileForm({
     const supabase = createClient();
 
     try {
-      const uploadIfPresent = async (field: string, slot: "front" | "back") => {
-        const file = form.get(field);
-        if (!(file instanceof File) || file.size === 0) return null;
-        if (file.size > MAX_BYTES) throw new Error(`${slot} image must be under 5 MB.`);
-        if (!ACCEPTED.includes(file.type)) throw new Error("Use a JPG, PNG, WebP or PDF file.");
-
-        const ext = file.name.split(".").pop()?.toLowerCase() ?? "jpg";
-        // First path segment must be the user id — the storage RLS policy keys on it.
-        const path = `${profile.id}/aadhaar-${slot}.${ext}`;
-        const { error } = await supabase.storage
-          .from("kyc")
-          .upload(path, file, { upsert: true, contentType: file.type });
-        if (error) throw new Error(`Could not upload the ${slot} image: ${error.message}`);
-        return path;
-      };
-
-      const frontPath = (await uploadIfPresent("aadhaar_front", "front")) ?? profile.aadhaar_front_path;
-      const backPath = (await uploadIfPresent("aadhaar_back", "back")) ?? profile.aadhaar_back_path;
-
       const payload = {
         full_name: String(form.get("full_name") ?? "").trim(),
         phone: String(form.get("phone") ?? "").trim(),
         whatsapp: String(form.get("whatsapp") ?? "").trim(),
         address: String(form.get("address") ?? "").trim(),
-        aadhaar_front_path: frontPath,
-        aadhaar_back_path: backPath,
         profile_completed: true,
       };
 
@@ -208,36 +139,6 @@ export default function ProfileForm({
           placeholder="House / street, area, city, state, PIN"
           className={`${fieldClass} resize-y`}
         />
-      </div>
-
-      {/* KYC */}
-      <div className="sm:col-span-2">
-        <div className="rounded-2xl border border-navy-900/7 bg-navy-50/40 p-5">
-          <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-            <ShieldCheck className="size-4.5 text-navy-700" strokeWidth={2} />
-            Aadhaar card
-          </p>
-          <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">
-            Upload a clear photo of the front and back. These files go to a private bucket that
-            only you and Wellthyfy administrators can open — they are never shown publicly and are
-            not readable by other users.
-          </p>
-
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <FileField
-              id="aadhaar_front"
-              label="Front side"
-              hint="JPG, PNG, WebP or PDF · max 5 MB"
-              existing={profile.aadhaar_front_path}
-            />
-            <FileField
-              id="aadhaar_back"
-              label="Back side"
-              hint="JPG, PNG, WebP or PDF · max 5 MB"
-              existing={profile.aadhaar_back_path}
-            />
-          </div>
-        </div>
       </div>
 
       {error && (
