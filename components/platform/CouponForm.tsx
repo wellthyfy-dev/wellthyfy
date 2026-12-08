@@ -47,13 +47,14 @@ export default function CouponForm({ courses }: { courses: { id: string; title: 
 
       <div>
         <span className={labelClass}>Discount</span>
-        <div className="flex gap-2">
+        {/* Fixed columns: fieldClass is w-full, so flex sizing can't shrink the select. */}
+        <div className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-2">
           <select
             name="kind"
             value={kind}
             onChange={(e) => setKind(e.target.value as "percent" | "flat")}
             aria-label="Discount type"
-            className={`${fieldClass} w-auto`}
+            className={fieldClass}
           >
             <option value="percent">% off</option>
             <option value="flat">₹ off</option>
@@ -68,7 +69,7 @@ export default function CouponForm({ courses }: { courses: { id: string; title: 
             inputMode="numeric"
             placeholder={kind === "percent" ? "20" : "500"}
             aria-label={kind === "percent" ? "Percentage off" : "Rupees off"}
-            className={`${fieldClass} min-w-0 flex-1`}
+            className={fieldClass}
           />
         </div>
         <p className="mt-1.5 text-xs text-ink-soft">100% off makes the course free with this code.</p>
