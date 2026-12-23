@@ -68,7 +68,7 @@ export function applicationReceivedEmail(a: Pick<App, "full_name">) {
   };
 }
 
-/** To the applicant: approved, with the private join link and the new mail id. */
+/** To the applicant: approved, with the private join link and the account email. */
 export function applicationApprovedEmail({
   fullName,
   facultyEmail,
@@ -86,18 +86,18 @@ export function applicationApprovedEmail({
     <tr><td style="padding:30px 28px 10px;">
       ${eyebrow("You are approved")}
       ${heading(`Welcome to the faculty, ${firstName(fullName)}.`)}
-      ${para("Your application has been approved. Here is your Wellthyfy faculty mail id — you will use it to sign in.")}
+      ${para("Your application has been approved. You will sign in to your faculty account with this email address.")}
       ${note ? para(`<em>${escapeHtml(note)}</em>`) : ""}
     </td></tr>
     <tr><td style="padding:8px 28px 4px;">
       <div style="background:#f5f9f7;border:1px solid #dcebe2;border-radius:14px;padding:18px 20px;">
-        <p style="margin:0 0 4px;font-size:12px;color:${SOFT};">Your Wellthyfy faculty mail id</p>
+        <p style="margin:0 0 4px;font-size:12px;color:${SOFT};">Your faculty account email</p>
         <p style="margin:0;font-size:18px;font-weight:700;color:${NAVY};word-break:break-all;">${escapeHtml(facultyEmail)}</p>
       </div>
     </td></tr>
     <tr><td style="padding:18px 28px 4px;">
       ${para("<strong>Next steps</strong>")}
-      ${para(`1. Create your faculty account <strong>using that mail id</strong>. The confirmation email arrives in that mailbox, so make sure you can open it first.<br>2. From your faculty dashboard, create your course — details, banner, modules PDF and fee.<br>3. Submit it for review. Once our team approves it, it goes live on wellthyfy.in.`)}
+      ${para(`1. Open the link below and set a password for that email. If you already have a Wellthyfy account on it, just sign in and accept the invitation.<br>2. From your faculty dashboard, create your course — details, banner, modules PDF and fee.<br>3. Submit it for review. Once our team approves it, it goes live on wellthyfy.in.`)}
       <p style="margin:0 0 6px;">${button(joinUrl, "Create my faculty account")}</p>
       ${para(`<span style="font-size:13px;">This link is private to you and works once — please do not share it. If it ever stops working, reply to this email.</span>`)}
     </td></tr>
@@ -109,8 +109,8 @@ export function applicationApprovedEmail({
     html: shell(inner),
     text:
       `Welcome to the faculty, ${fullName}.\n\n` +
-      `Your Wellthyfy faculty mail id: ${facultyEmail}\n\n` +
-      `1. Create your faculty account with that mail id (private link, works once):\n${joinUrl}\n` +
+      `Your faculty account email: ${facultyEmail}\n\n` +
+      `1. Create your faculty account with that email (private link, works once):\n${joinUrl}\n` +
       `2. Create your course from your faculty dashboard.\n` +
       `3. Submit it for review. Once approved, it goes live on wellthyfy.in.\n\n` +
       `Faculty sign in: ${loginUrl}\n` +

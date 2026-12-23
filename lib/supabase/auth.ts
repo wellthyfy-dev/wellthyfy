@@ -1,20 +1,30 @@
 import { redirect } from "next/navigation";
-import { canUseFacultyArea, isFacultyEmail } from "@/lib/faculty";
+import { cache } from "react";
+import { canUseFacultyArea } from "@/lib/faculty";
 import type { Profile } from "@/lib/platform";
 import { createClient } from "./server";
 
-/** Current user plus their profile row, or nulls when signed out. */
-export async function getSessionProfile() {
+export type SessionUser = { id: string; email: string | undefined };
+
+/**
+ * Current user plus their profile row, or nulls when signed out.
+ *
+ * Speed: `getClaims()` verifies the session JWT locally against the project's
+ * ES256 signing key (fetched once and cached) instead of a round trip to
+ * Supabase Auth, and `cache()` shares one result between a layout and its
+ * page within the same request.
+ */
+export const getSessionProfile = cache(async () => {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { data: auth } = await supabase.auth.getClaims();
+  const claims = auth?.claims;
 
-  if (!user) return { supabase, user: null, profile: null as Profile | null };
+  if (!claims?.sub) return { supabase, user: null as SessionUser | null, profile: null as Profile | null };
 
+  const user: SessionUser = { id: claims.sub, email: typeof claims.email === "string" ? claims.email : undefined };
   const { data } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
-  return { supabase, user, profile: (data as Profile | null) ?? null };
-}
+  return { supabase, user: user as SessionUser | null, profile: (data as Profile | null) ?? null };
+});
 
 /**
  * Gate a page behind sign-in. By default also requires a completed profile,
@@ -31,23 +41,17 @@ export async function requireProfile({
 }
 
 /**
- * Where "My dashboard" lands. Only a faculty account on a Wellthyfy mail id goes
- * to the faculty area; everyone else, including legacy faculty rows on other
- * domains, uses the student dashboard.
+ * Where "My dashboard" lands: faculty to the faculty area, everyone else to
+ * the student dashboard.
  */
 export function dashboardHomeFor(profile: Pick<Profile, "role" | "email">) {
   return canUseFacultyArea(profile) ? "/dashboard/faculty" : "/dashboard/student";
 }
 
-/**
- * Faculty-only areas. Faculty accounts must sit on a @wellthyfy.in mail id, so a
- * faculty profile on any other address is sent to an explanatory page rather
- * than into the dashboard.
- */
+/** Faculty-only areas. */
 export async function requireFaculty() {
   const ctx = await requireProfile({ signIn: "/faculty" });
-  if (ctx.profile.role !== "faculty") redirect("/dashboard");
-  if (!isFacultyEmail(ctx.profile.email)) redirect("/faculty/restricted");
+  if (!canUseFacultyArea(ctx.profile)) redirect("/dashboard");
   return ctx;
 }
 

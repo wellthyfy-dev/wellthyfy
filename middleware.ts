@@ -37,10 +37,11 @@ export async function middleware(request: NextRequest) {
     },
   );
 
-  // Refreshes the auth cookie. Must run before any redirect decision.
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Refreshes the auth cookie (must run before any redirect decision) and
+  // verifies the JWT locally with the project's ES256 key — no round trip to
+  // Supabase Auth on every click.
+  const { data: auth } = await supabase.auth.getClaims();
+  const user = auth?.claims?.sub ? { id: auth.claims.sub } : null;
 
   const { pathname, search } = request.nextUrl;
 

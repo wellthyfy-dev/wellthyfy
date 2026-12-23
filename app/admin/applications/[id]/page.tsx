@@ -27,7 +27,7 @@ const TONE: Record<ApplicationStatus, string> = {
 const NOTICES: Record<string, { tone: "ok" | "warn"; text: string }> = {
   approved: {
     tone: "ok",
-    text: "Approved. The invitation email with their mail id has been sent to the applicant.",
+    text: "Approved. The invitation email has been sent to the applicant.",
   },
   "approved-nomail": {
     tone: "warn",
@@ -47,16 +47,16 @@ const NOTICES: Record<string, { tone: "ok" | "warn"; text: string }> = {
   "edited-sent": { tone: "ok", text: "Details saved and the invitation email was sent." },
   "edited-new-link": {
     tone: "ok",
-    text: "Details saved. A new invitation link with the new mail id was emailed — the old link no longer works.",
+    text: "Details saved. A new invitation link for the new account email was sent — the old link no longer works.",
   },
   "edited-nomail": {
     tone: "warn",
     text: "Details saved, but the invitation email could not be sent. Copy the invitation link and send it yourself.",
   },
-  "edit-domain": { tone: "warn", text: "The faculty mail id must end in @wellthyfy.in. Nothing was saved." },
+  "edit-domain": { tone: "warn", text: "Enter a valid email address for the faculty account. Nothing was saved." },
   "edit-taken": {
     tone: "warn",
-    text: "That mail id is already assigned to another applicant or already has an account. Nothing was saved.",
+    text: "That email is already used by another application, or belongs to a faculty or admin account. Nothing was saved.",
   },
   "edit-invalid": {
     tone: "warn",
@@ -90,16 +90,6 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
 }
 
 /** "Test Person" -> "test.person", used only as a starting suggestion. */
-function suggestLocalPart(name: string) {
-  const words = name
-    .normalize("NFKD")
-    .toLowerCase()
-    .replace(/[^a-z\s]/g, "")
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2);
-  return words.join(".") || "faculty";
-}
 
 export default async function ApplicationDetail({
   params,
@@ -248,15 +238,13 @@ export default async function ApplicationDetail({
               {a.status === "approved" && !a.faculty_user_id && (
                 <>
                   <div className="sm:col-span-2">
-                    <label htmlFor="assigned_email" className={labelClass}>Wellthyfy faculty mail id</label>
+                    <label htmlFor="assigned_email" className={labelClass}>Faculty account email</label>
                     <input
                       id="assigned_email"
                       name="assigned_email"
                       type="email"
                       required
                       defaultValue={a.assigned_email ?? ""}
-                      pattern="[^@\s]+@wellthyfy\.in"
-                      title="Must end in @wellthyfy.in"
                       className={fieldClass}
                     />
                     <p className="mt-1.5 text-xs text-ink-soft">
@@ -428,7 +416,7 @@ export default async function ApplicationDetail({
         {/* Decision rail */}
         <aside className="grid content-start gap-5 lg:sticky lg:top-24 lg:self-start">
           {a.status === "pending" && (
-            <ReviewPanel applicationId={a.id} suggestedLocalPart={suggestLocalPart(a.full_name)} />
+            <ReviewPanel applicationId={a.id} contactEmail={a.contact_email} />
           )}
 
           {a.status === "approved" && (
@@ -441,7 +429,7 @@ export default async function ApplicationDetail({
               <div className="mt-5 grid gap-5">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-700/60">
-                    Faculty mail id
+                    Faculty account email
                   </p>
                   <p className="mt-1 break-all text-sm font-semibold text-ink">
                     {a.assigned_email}

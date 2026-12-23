@@ -11,7 +11,7 @@ import PasswordField from "./PasswordField";
  * Account creation for an approved faculty member.
  *
  * The invitation token travels in the signup metadata. The database trigger is
- * what actually enforces it: it only creates a faculty profile when the mail id
+ * what actually enforces it: it only creates a faculty profile when the email
  * AND the token both match an approved application. This form just carries them.
  */
 export default function FacultyJoinForm({
@@ -53,9 +53,11 @@ export default function FacultyJoinForm({
 
     if (error) {
       setError(
-        /database error|invitation/i.test(error.message)
-          ? "We could not create this account. Faculty accounts need the approved Wellthyfy mail id and your private invitation link."
-          : error.message,
+        /already registered|already exists/i.test(error.message)
+          ? "This email already has a Wellthyfy account. Sign in with it to accept your invitation."
+          : /database error|invitation/i.test(error.message)
+            ? "We could not create this account. Use the approved email and your private invitation link."
+            : error.message,
       );
       setBusy(false);
       return;
@@ -74,7 +76,7 @@ export default function FacultyJoinForm({
     return (
       <div className="rounded-2xl border border-well-200 bg-well-50 p-5">
         <CheckCircle2 className="size-6 text-well-600" />
-        <p className="mt-3 font-semibold text-ink">Confirm your Wellthyfy mail</p>
+        <p className="mt-3 font-semibold text-ink">Confirm your email</p>
         <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
           We sent a confirmation link to{" "}
           <span className="font-semibold text-ink">{email}</span>. Open that mailbox, click the
@@ -101,7 +103,7 @@ export default function FacultyJoinForm({
 
       <div>
         <label htmlFor="email" className={labelClass}>
-          Your Wellthyfy mail id
+          Your account email
         </label>
         <input
           id="email"
@@ -111,7 +113,7 @@ export default function FacultyJoinForm({
           className={`${fieldClass} cursor-not-allowed bg-navy-50/60 text-ink-soft`}
         />
         <p className="mt-1.5 text-xs text-ink-soft">
-          Assigned to you on approval. The confirmation email is sent here.
+          Approved for your faculty account. The confirmation email is sent here.
         </p>
       </div>
 

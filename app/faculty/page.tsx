@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import AuthForm from "@/components/platform/AuthForm";
 import { AuthShell } from "@/components/platform/AuthShell";
-import { canUseFacultyArea, FACULTY_DOMAIN } from "@/lib/faculty";
+import { canUseFacultyArea } from "@/lib/faculty";
 import { getSessionProfile } from "@/lib/supabase/auth";
 import { siteConfig } from "@/lib/site";
 
@@ -30,7 +30,7 @@ export default async function FacultyLoginPage({
     <AuthShell
       role="faculty"
       title="Faculty sign in"
-      subtitle={`Sign in with your @${FACULTY_DOMAIN} mail id.`}
+      subtitle="Sign in with the email address of your faculty account."
       footer={
         <p>
           First time here? Open the <span className="font-semibold text-ink">Create my faculty
@@ -45,7 +45,7 @@ export default async function FacultyLoginPage({
         </p>
       }
     >
-      <AuthForm mode="login" role="faculty" next={next} requiredDomain={FACULTY_DOMAIN} />
+      <AuthForm mode="login" role="faculty" next={next} />
     </AuthShell>
   );
 }

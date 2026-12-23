@@ -7,7 +7,6 @@ import {
   rejectApplication,
   type ReviewState,
 } from "@/app/admin/actions";
-import { FACULTY_DOMAIN } from "@/lib/faculty";
 import { fieldClass, labelClass } from "./AuthForm";
 
 function ErrorLine({ message }: { message: string | null }) {
@@ -23,13 +22,14 @@ function ErrorLine({ message }: { message: string | null }) {
   );
 }
 
-/** Approve (assign a Wellthyfy mail id) or reject, for a pending application. */
+/** Approve (choose the account email) or reject, for a pending application. */
 export default function ReviewPanel({
   applicationId,
-  suggestedLocalPart,
+  contactEmail,
 }: {
   applicationId: string;
-  suggestedLocalPart: string;
+  /** The applicant's own email, used for their faculty account by default. */
+  contactEmail: string;
 }) {
   const [mode, setMode] = useState<"approve" | "reject">("approve");
   const [approveState, approve, approving] = useActionState<ReviewState, FormData>(
@@ -65,20 +65,21 @@ export default function ReviewPanel({
 
           <div>
             <label htmlFor="assigned_email" className={labelClass}>
-              Assign a Wellthyfy mail id
+              Faculty account email
             </label>
             <input
               id="assigned_email"
               name="assigned_email"
               type="email"
               required
-              defaultValue={`${suggestedLocalPart}@${FACULTY_DOMAIN}`}
-              placeholder={`name@${FACULTY_DOMAIN}`}
+              defaultValue={contactEmail}
+              placeholder="name@gmail.com"
               className={fieldClass}
             />
             <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">
-              Create this mailbox first. The faculty member signs up with it, and the account
-              confirmation email is delivered there.
+              The faculty member signs in with this address — by default the email they applied
+              with. If it already has a Wellthyfy account, they sign in and accept the invitation
+              instead of creating a new one.
             </p>
           </div>
 
@@ -97,8 +98,8 @@ export default function ReviewPanel({
           </div>
 
           <div className="rounded-xl border border-well-200 bg-well-50/70 px-4 py-3 text-xs leading-relaxed text-ink-soft">
-            Approving emails the applicant their mail id and a private link to create their
-            faculty account. They then create courses, and you approve each course separately.
+            Approving emails the applicant (at the address they applied with) a private link to
+            create their faculty account. They then create courses, and you approve each course separately.
           </div>
 
           <ErrorLine message={approveState.error} />

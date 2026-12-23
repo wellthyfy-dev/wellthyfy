@@ -52,7 +52,6 @@ export default function Navbar() {
         .maybeSingle();
       if (!alive) return;
       if (data?.is_admin) setAccount({ label: "Admin", href: "/admin" });
-      // Same rule as /dashboard: faculty role AND a @wellthyfy.in address.
       else if (data && canUseFacultyArea(data)) setAccount({ label: "Faculty dashboard", href: "/dashboard" });
       else setAccount({ label: "My learning", href: "/dashboard" });
     };

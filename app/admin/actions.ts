@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { FACULTY_DOMAIN, isFacultyEmail, type FacultyApplication } from "@/lib/faculty";
+import type { FacultyApplication } from "@/lib/faculty";
 import {
   applicationApprovedEmail,
   applicationRejectedEmail,
@@ -38,7 +38,8 @@ function revalidatePublic() {
 /**
  * Approve an applicant.
  *
- * The database function stores the assigned mail id and the private invite
+ * The database function stores the account email (the applicant's own address;
+ * blank means the contact email they applied with) and the private invite
  * token in one transaction. Only after that succeeds do we email the applicant.
  * No course is created here — faculty create courses after signing up, and
  * each one is reviewed separately.
@@ -50,18 +51,18 @@ export async function approveApplication(_prev: ReviewState, form: FormData): Pr
   const email = field(form, "assigned_email", 200).toLowerCase();
   const note = field(form, "note");
 
-  if (!isFacultyEmail(email)) {
-    return { error: `Enter the faculty's mail id. It must end in @${FACULTY_DOMAIN}.` };
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return { error: "Enter a valid email address for the faculty account." };
   }
 
   const { data, error } = await supabase.rpc("approve_faculty_application", {
     p_id: id,
-    p_email: email,
+    p_email: email || null,
     p_note: note || null,
   });
   if (error) return { error: error.message };
 
-  const { token } = data as { token: string };
+  const { token, email: accountEmail } = data as { token: string; email: string };
 
   const { data: app } = await supabase
     .from("faculty_applications")
@@ -77,7 +78,7 @@ export async function approveApplication(_prev: ReviewState, form: FormData): Pr
       replyTo: adminRecipients(),
       ...applicationApprovedEmail({
         fullName: app.full_name,
-        facultyEmail: email,
+        facultyEmail: accountEmail,
         joinUrl: `${origin}/faculty/join?token=${token}`,
         loginUrl: `${origin}/faculty`,
         note: note || null,
@@ -158,7 +159,7 @@ export async function resendInvite(form: FormData) {
 
 /**
  * Edit an application's details. For an approved application with no account
- * yet, the Wellthyfy mail id can change too, and the invitation can be
+ * yet, the account email can change too, and the invitation can be
  * (re)sent to the contact email in the same step.
  */
 export async function updateFacultyApplication(form: FormData) {
@@ -167,7 +168,7 @@ export async function updateFacultyApplication(form: FormData) {
   const assigned = field(form, "assigned_email", 200).toLowerCase();
   const back = (notice: string) => `/admin/applications/${id}?notice=${notice}`;
 
-  if (assigned && !isFacultyEmail(assigned)) redirect(back("edit-domain"));
+  if (assigned && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(assigned)) redirect(back("edit-domain"));
 
   const { data: before } = await supabase
     .from("faculty_applications")

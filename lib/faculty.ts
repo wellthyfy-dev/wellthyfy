@@ -1,16 +1,12 @@
 import type { CourseCategory, CourseMode, Profile } from "./platform";
 
-/** Faculty accounts are only ever issued on this mail domain. */
-export const FACULTY_DOMAIN = "wellthyfy.in";
-
-/** True only for an address directly on @wellthyfy.in (not info.wellthyfy.in or look-alikes). */
-export function isFacultyEmail(email: string | null | undefined) {
-  return Boolean(email) && /^[^\s@]+@wellthyfy\.in$/i.test(String(email).trim());
-}
-
-/** True when this profile may use the faculty dashboard. */
-export function canUseFacultyArea(profile: Pick<Profile, "role" | "email">) {
-  return profile.role === "faculty" && isFacultyEmail(profile.email);
+/**
+ * True when this profile may use the faculty dashboard. Faculty sign in with
+ * their own email; the role itself is only granted by the database, from an
+ * approved application and its private invite token.
+ */
+export function canUseFacultyArea(profile: Pick<Profile, "role">) {
+  return profile.role === "faculty";
 }
 
 export type IdType = "aadhaar" | "pan" | "passport" | "driving_licence" | "voter_id" | "other";

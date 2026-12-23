@@ -40,7 +40,7 @@ const steps = [
     n: "02",
     icon: BadgeCheck,
     title: "Get approved",
-    body: "Our team reviews your application. Once approved, you receive your own @wellthyfy.in faculty mail id.",
+    body: "Our team reviews your application. Once approved, we email you a private link to set up your faculty account.",
     tile: "from-navy-500 to-navy-800",
     glow: "shadow-glow-navy",
   },
@@ -48,7 +48,7 @@ const steps = [
     n: "03",
     icon: LayoutDashboard,
     title: "Create your course",
-    body: "Sign up with your Wellthyfy mail id and build your course from your dashboard — details, banner, modules PDF and fee.",
+    body: "Sign in with your own email and build your course from your dashboard — details, banner, modules PDF and fee.",
     tile: "from-well-400 to-navy-700",
     glow: "shadow-glow-green",
   },
@@ -73,8 +73,8 @@ const steps = [
 const advantages = [
   {
     icon: MailCheck,
-    title: "Your own Wellthyfy mail ID",
-    body: "Every approved faculty gets a professional @wellthyfy.in mail ID — your identity on the platform.",
+    title: "Use your own email",
+    body: "No new mailbox to manage — sign in with the email you already use, Gmail or any other.",
     tile: "from-well-400 to-well-600",
   },
   {
@@ -138,7 +138,7 @@ const faqs = [
   },
   {
     q: "What happens after I apply?",
-    a: "Our team reviews your application. If it is approved, we email you your @wellthyfy.in faculty mail id and a private link to create your faculty account. From your dashboard you then create your course and submit it — every course is approved by our team before it goes live.",
+    a: "Our team reviews your application. If it is approved, we email you a private link to create your faculty account with your own email address. From your dashboard you then create your course and submit it — every course is approved by our team before it goes live.",
   },
   {
     q: "Can I teach part-time or from home?",
